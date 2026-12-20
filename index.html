@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>/* zero-flash theme */try{var _s=JSON.parse(localStorage.getItem('vivaready-srs-v1')||'{}');var _th=(_s.settings&&_s.settings.theme)||'system';document.documentElement.dataset.theme=_th==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):_th;}catch(e){document.documentElement.dataset.theme='light';}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VivaReady — Practical Journal + Viva Generator</title>
+<title>VivaReady — Journal, Mock Viva Simulator & Readiness</title>
 <meta name="description" content="Free open-source tool for Indian polytechnic & engineering students: paste code, get a formatted practical journal PDF and viva questions from your own code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -184,6 +185,75 @@ header .burger span{background:#141433!important}
 .stats,footer,.cta-band{background:linear-gradient(135deg,#1E1B4B,#4C1D95 60%,#1D4ED8)!important}
 a:hover{color:#6D28D9}
 :focus-visible{outline:3px solid #A78BFA!important;outline-offset:2px}
+</style>
+
+<style id="v4-mock">
+.mock{padding:5rem 1.5rem;background:#F8F9FF;border-radius:var(--radius-card-lg);margin-top:.75rem}
+@media(min-width:640px){.mock{padding:5rem 2.5rem}}
+.mock .wrap{max-width:72rem;margin:0 auto}
+.mock h2{font-family:Outfit,sans-serif;font-size:2.6rem;letter-spacing:-.02em;color:#141433}
+.mock .sub{color:#475569;max-width:38rem;line-height:1.6;margin:.8rem 0 2rem}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-bottom:1.2rem}
+.dcard{background:#fff;border:1px solid #E7E9FF;border-radius:1.25rem;padding:1.2rem;box-shadow:0 14px 36px rgba(124,58,237,.10)}
+.dcard b{font-family:Outfit,sans-serif;font-size:2rem;color:#4C1D95}
+.dcard span{display:block;color:#475569;font-size:.85rem;margin-top:.25rem}
+.risk{list-style:none;padding:0;margin:.6rem 0 0}
+.risk li{padding:.45rem 0;border-top:1px solid #EEF0FF;font-size:.9rem;color:#1E1B4B}
+.bar{height:.6rem;background:#EEF0FF;border-radius:999px;overflow:hidden;margin-top:.7rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8B5CF6,#2563EB);border-radius:999px;transition:width .5s ease}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;background:#fff;border:1px solid #E7E9FF;border-radius:1.25rem;padding:1.4rem;box-shadow:0 14px 36px rgba(124,58,237,.10)}
+.setup label span{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#475569;margin-bottom:.4rem}
+.setup select,.setup input{width:100%;min-height:44px;border:1px solid #C7CBF5;border-radius:.7rem;padding:.6rem .8rem;font-size:16px;background:#fff;color:#141433}
+.mock-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn-v{background:linear-gradient(135deg,#8B5CF6,#6D28D9 55%,#4F46E5);color:#fff;border:0;min-height:48px;padding:.8rem 1.6rem;border-radius:999px;font-weight:600;box-shadow:0 10px 24px rgba(124,58,237,.35);transition:all .22s}
+.btn-v:hover{background:linear-gradient(135deg,#7C3AED,#5B21B6 55%,#4338CA)}
+.btn-o{background:#fff;color:#4C1D95;border:2px solid #C7CBF5;min-height:48px;padding:.8rem 1.4rem;border-radius:999px;font-weight:600}
+.session{display:none;background:#fff;border:1px solid #E7E9FF;border-radius:1.5rem;padding:1.6rem;box-shadow:0 18px 44px rgba(124,58,237,.14);margin-top:1.2rem}
+.session.on{display:block}
+.sess-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.progress{font-weight:700;color:#4C1D95}
+.timer{font-family:Outfit,sans-serif;font-size:1.4rem;font-weight:700;color:#2563EB;min-width:4.5rem;text-align:right}
+.timer.amber{color:#B45309}.timer.pulse{color:#DC2626;animation:tpulse 1s infinite}
+@keyframes tpulse{50%{opacity:.45}}
+.qtext{font-family:Outfit,sans-serif;font-size:1.7rem;line-height:1.3;color:#141433;margin:1.2rem 0 .4rem}
+.qmeta{color:#6D28D9;font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.07em}
+#answerBox{width:100%;min-height:7rem;border:1px solid #C7CBF5;border-radius:.9rem;padding:1rem;font-size:16px;font-family:inherit;margin-top:1rem}
+.interim{color:#64748B;font-style:italic;min-height:1.4em;margin-top:.4rem}
+.compare{display:none;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
+.compare.on{display:grid}@media(max-width:640px){.compare{grid-template-columns:1fr}}
+.compare>div{background:#F8F9FF;border:1px solid #E7E9FF;border-radius:1rem;padding:1rem;line-height:1.6}
+.compare h4{margin-bottom:.5rem;color:#4C1D95}
+.keys{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.keys i{font-style:normal;background:#EEF0FF;color:#4C1D95;border-radius:999px;padding:.2rem .7rem;font-size:.8rem;font-weight:600}
+.keys i.hit{background:#D1FAE5;color:#065F46}.keys i.miss{background:#FEE2E2;color:#991B1B}
+.rubric{display:none;margin-top:1.2rem}.rubric.on{display:block}
+.rubric .row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.55rem 0}
+.rubric .row b{min-width:11rem;color:#1E1B4B}
+.rate{min-width:44px;min-height:44px;border-radius:.7rem;border:2px solid #C7CBF5;background:#fff;font-weight:700;color:#4C1D95}
+.rate.sel{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;border-color:#6D28D9}
+.follow{display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:1rem;padding:1rem;margin-top:1rem;line-height:1.6}
+.follow.on{display:block}
+.hints{margin-top:1rem;color:#64748B;font-size:.82rem}
+.hints kbd{background:#EEF0FF;border:1px solid #C7CBF5;border-bottom-width:2px;border-radius:.35rem;padding:.05rem .4rem;font-family:inherit}
+.stickybar{display:none}
+body.viva-mode .hero,body.viva-mode .trust,body.viva-mode .programs,body.viva-mode .tool,body.viva-mode .stats,body.viva-mode .testi,body.viva-mode footer,body.viva-mode #menu{display:none!important}
+body.viva-mode .mock{margin:0;border-radius:0;min-height:100svh}
+body.viva-mode .setup,body.viva-mode .dash,body.viva-mode .mock .sub{display:none}
+@media(max-width:640px){body.viva-mode .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid #E7E9FF;padding:.6rem;gap:.5rem;justify-content:space-around}
+.stickybar button{min-width:44px;min-height:48px;border-radius:.8rem;border:2px solid #C7CBF5;background:#fff;font-weight:700;color:#4C1D95;padding:0 .8rem}}
+html[data-theme="dark"] body{background:#0B0B1E;color:#E7E9FF}
+html[data-theme="dark"] .mock{background:#12122B}
+html[data-theme="dark"] .mock h2,html[data-theme="dark"] .qtext{color:#F5F3FF}
+html[data-theme="dark"] .dcard,html[data-theme="dark"] .setup,html[data-theme="dark"] .session{background:#1B1B3A;border-color:#34346B;color:#E7E9FF}
+html[data-theme="dark"] .dcard b{color:#C4B5FD}
+html[data-theme="dark"] .compare>div{background:#12122B;border-color:#34346B}
+html[data-theme="dark"] #answerBox,html[data-theme="dark"] .setup select,html[data-theme="dark"] .setup input{background:#12122B;color:#F5F3FF;border-color:#34346B}
+html[data-theme="dark"] .btn-o,html[data-theme="dark"] .rate{background:#1B1B3A;color:#C4B5FD;border-color:#34346B}
+html[data-theme="dark"] .rubric .row b,html[data-theme="dark"] .risk li{color:#E7E9FF}
+.theme-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.theme-row button{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:2px solid #C7CBF5;background:#fff;font-weight:600;color:#4C1D95}
+.theme-row button.sel{background:#4C1D95;color:#fff}
+@media(prefers-reduced-motion:reduce){.timer.pulse{animation:none}.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -477,6 +547,74 @@ body[data-print="viva"] .journal-sheet{display:none}
 </section>
 
 <!-- STATS -->
+
+<section class="mock" id="mock" aria-labelledby="mockTitle">
+ <div class="wrap">
+  <p class="qmeta">Exam-ready practice</p>
+  <h2 id="mockTitle">Mock Viva Simulator</h2>
+  <p class="sub">Real oral-exam pressure: timed questions, voice answers, rubric self-rating, follow-up probes — and spaced repetition that schedules your next revision automatically. Everything stays on your device.</p>
+  <div class="theme-row" role="group" aria-label="Theme">
+    <button data-theme-set="light" aria-label="Light theme">Light</button>
+    <button data-theme-set="dark" aria-label="Dark theme">Dark</button>
+    <button data-theme-set="system" aria-label="System theme">System</button>
+  </div>
+  <div class="dash" id="dash" aria-live="polite"></div>
+  <form class="setup" id="mockSetup" aria-label="Mock viva setup">
+    <label><span>Subject</span><select id="m-subject" aria-label="Subject">
+      <option value="all">All subjects</option><option value="java">Java</option><option value="c">C</option>
+      <option value="cpp">C++</option><option value="python">Python</option><option value="html">HTML/CSS</option><option value="sql">SQL</option>
+    </select></label>
+    <label><span>Questions</span><select id="m-count" aria-label="Question count">
+      <option>5</option><option selected>10</option><option>15</option></select></label>
+    <label><span>Time / question</span><select id="m-timer" aria-label="Time per question">
+      <option value="0">Off</option><option value="30">30s</option><option value="60" selected>60s</option><option value="90">90s</option></select></label>
+    <label><span>Difficulty</span><select id="m-diff" aria-label="Difficulty">
+      <option value="fund">Fundamentals</option><option value="applied" selected>Applied &amp; Trade-offs</option><option value="grill">Panel Grill</option></select></label>
+    <label><span>Optional AI key (BYOK, local only)</span><input id="m-byok" type="password" placeholder="Stored only in this browser" autocomplete="off" aria-label="Optional API key stored locally"></label>
+  </form>
+  <div class="mock-actions">
+    <button class="btn-v" id="startMock">Start Mock Viva</button>
+    <button class="btn-o" id="cramBtn">Quick 5-Min Cram</button>
+    <button class="btn-o" id="exportBtn" aria-label="Export backup JSON">Export backup</button>
+    <label class="btn-o" style="display:inline-flex;align-items:center;cursor:pointer">Import / merge<input id="importFile" type="file" accept="application/json" hidden aria-label="Import backup JSON"></label>
+  </div>
+  <div class="session" id="session" aria-live="polite">
+    <div class="sess-top">
+      <span class="progress" id="sessProgress">0 / 0</span>
+      <span class="qmeta" id="sessMeta"></span>
+      <span class="timer" id="sessTimer" aria-label="Time remaining"></span>
+    </div>
+    <p class="qtext" id="sessQ"></p>
+    <textarea id="answerBox" aria-label="Your answer" placeholder="Speak or type your answer like you would in the viva..."></textarea>
+    <p class="interim" id="interim" aria-live="polite"></p>
+    <div class="mock-actions">
+      <button class="btn-o" id="micBtn" aria-label="Start or stop voice recording">Record answer</button>
+      <button class="btn-v" id="revealBtn">Reveal model answer</button>
+      <button class="btn-o" id="prevBtn" aria-label="Previous question">Previous</button>
+      <button class="btn-o" id="nextBtn" aria-label="Next question">Next</button>
+      <button class="btn-o" id="exitBtn" aria-label="Exit viva mode">Exit</button>
+    </div>
+    <div class="compare" id="compare">
+      <div><h4>Your answer</h4><p id="yourAns"></p><div class="keys" id="keyHits" aria-label="Key points covered"></div></div>
+      <div><h4>Model answer</h4><p id="modelAns"></p></div>
+    </div>
+    <div class="follow" id="followBox" role="note"></div>
+    <div class="rubric" id="rubric" aria-label="Self assessment rubric">
+      <p><b>Rate yourself</b> — 1 Blank/Wrong · 2 Shaky · 3 Solid · 4 Exam-Ready. Keys 1–4 rate all &amp; advance.</p>
+      <div id="rubricRows"></div>
+      <div class="mock-actions"><button class="btn-v" id="rateBtn">Save rating &amp; next</button></div>
+    </div>
+    <p class="hints" id="hintBar"><kbd>Space</kbd> record / reveal · <kbd>1</kbd>–<kbd>4</kbd> rate &amp; advance · <kbd>N</kbd>/<kbd>→</kbd> next · <kbd>P</kbd>/<kbd>←</kbd> previous · <kbd>Esc</kbd> exit
+      <button class="btn-o" id="hintToggle" style="min-height:36px;padding:.2rem .8rem;margin-left:.6rem" aria-label="Hide shortcut hints">Hide hints</button></p>
+  </div>
+  <div class="stickybar" id="stickyBar" aria-label="Quick actions">
+    <button id="sbMic" aria-label="Record">Mic</button>
+    <button id="sbReveal" aria-label="Reveal answer">Reveal</button>
+    <button data-sbrate="1" aria-label="Rate 1">1</button><button data-sbrate="2" aria-label="Rate 2">2</button>
+    <button data-sbrate="3" aria-label="Rate 3">3</button><button data-sbrate="4" aria-label="Rate 4">4</button>
+  </div>
+ </div>
+</section>
 <section class="stats">
   <span class="eyebrow light"><i></i>By the numbers</span>
   <h2 class="sec-title stacked" data-stacked="Small tool.|Serious marks."></h2>
@@ -953,5 +1091,315 @@ button,a,.viva-card,.plist button{cursor:pointer}
 @media(max-width:640px){.trust,.testi,.programs,.tool,.stats,footer{padding-left:1rem;padding-right:1rem}.sheet{padding:1.5rem 1rem}.hero-title{font-size:13.5vw}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+
+<script>
+/* ===== VivaReady v4: Mock Viva + SRS (mirrors lib/srs.js, lib/storage.js) ===== */
+(function(){
+"use strict";
+const BANK = {
+  java: [
+    { match: /class\s+\w+/, concept: 'Class & Object', qs: [
+      ['What is a class?', 'A class is a blueprint/template that defines properties (fields) and behaviour (methods) of objects.'],
+      ['What is an object?', 'An object is an instance of a class, created with the new keyword, stored in heap memory.'],
+    ]},
+    { match: /extends\s+\w+/, concept: 'Inheritance', qs: [
+      ['What is inheritance?', 'Inheritance lets a child class reuse fields and methods of a parent class using extends. It supports code reuse.'],
+      ['Which class is the parent of all Java classes?', 'java.lang.Object. Every class implicitly extends Object.'],
+    ]},
+    { match: /interface\s+\w+|implements\s+\w+/, concept: 'Interface', qs: [
+      ['What is an interface?', 'An interface is a contract of abstract methods. A class implements it and must define all its methods.'],
+      ['Why use interfaces?', 'For abstraction and multiple inheritance of type — a class can implement many interfaces.'],
+    ]},
+    { match: /public\s+static\s+void\s+main/, concept: 'main method', qs: [
+      ['Why is main() public static void?', 'public so JVM can call it, static so no object is needed, void because it returns nothing. String[] args takes command-line arguments.'],
+    ]},
+    { match: /for\s*\(|while\s*\(/, concept: 'Loops', qs: [
+      ['Difference between for and while loop?', 'for is used when iterations are known; while when the condition decides. do-while runs at least once.'],
+    ]},
+    { match: /\[\]/, concept: 'Arrays', qs: [
+      ['What is an array?', 'A fixed-size collection of same-type elements stored in contiguous memory, accessed by index starting at 0.'],
+    ]},
+    { match: /try\s*\{|catch\s*\(/, concept: 'Exception Handling', qs: [
+      ['What is exception handling?', 'Handling runtime errors with try-catch-finally so the program does not crash. finally always executes.'],
+      ['Checked vs unchecked exception?', 'Checked are verified at compile time (IOException); unchecked occur at runtime (NullPointerException).'],
+    ]},
+    { match: /Scanner|BufferedReader/, concept: 'Input', qs: [
+      ['How do you take user input in Java?', 'Using Scanner (java.util) with nextInt(), nextLine() etc., or BufferedReader for faster input.'],
+    ]},
+    { match: /static\s/, concept: 'static keyword', qs: [
+      ['What does static mean?', 'Static members belong to the class, not objects. One copy shared by all objects; called as ClassName.method().'],
+    ]},
+    { match: /this\./, concept: 'this keyword', qs: [
+      ['What is the this keyword?', 'this refers to the current object. Used to differentiate instance variables from parameters with the same name.'],
+    ]},
+    { match: /String/, concept: 'Strings', qs: [
+      ['Why are Strings immutable in Java?', 'For security, caching (string pool) and thread safety. Any change creates a new String object.'],
+      ['== vs equals() for Strings?', '== compares references (memory address); equals() compares actual content. Always use equals() for values.'],
+    ]},
+    { match: /JFrame|JPanel|JButton/, concept: 'Swing GUI', qs: [
+      ['What is Java Swing?', 'A GUI toolkit (javax.swing) to build desktop windows with components like JFrame, JButton, JLabel.'],
+      ['What is an event listener?', 'Code that runs when user acts — e.g. ActionListener runs on button click.'],
+    ]},
+  ],
+  c: [
+    { match: /printf|scanf/, concept: 'printf/scanf', qs: [
+      ['Difference between printf and scanf?', 'printf prints formatted output; scanf reads formatted input. scanf needs & (address) for variables.'],
+    ]},
+    { match: /for\s*\(|while\s*\(/, concept: 'Loops', qs: [
+      ['Entry-controlled vs exit-controlled loop?', 'for/while check condition first (entry); do-while checks after, so body runs at least once (exit).'],
+    ]},
+    { match: /\*\w+|&\w+/, concept: 'Pointers', qs: [
+      ['What is a pointer?', 'A variable that stores the memory address of another variable. * dereferences, & gives address.'],
+    ]},
+    { match: /struct\s+\w+/, concept: 'Structures', qs: [
+      ['What is a structure?', 'A user-defined type grouping different data types under one name. Members accessed with dot operator.'],
+    ]},
+    { match: /malloc|calloc|free/, concept: 'Dynamic Memory', qs: [
+      ['malloc vs calloc?', 'malloc allocates uninitialized memory; calloc allocates and zero-initializes. free() releases memory.'],
+    ]},
+    { match: /#include/, concept: 'Header files', qs: [
+      ['Why #include<stdio.h>?', 'It includes declarations of standard input/output functions like printf and scanf.'],
+    ]},
+    { match: /int\s+main/, concept: 'main function', qs: [
+      ['Why does main return int?', 'It returns exit status to the OS. return 0 means successful execution.'],
+    ]},
+    { match: /\[\]/, concept: 'Arrays', qs: [
+      ['What is an array in C?', 'Collection of same-type elements in contiguous memory. Name of array is address of first element.'],
+    ]},
+  ],
+  cpp: [
+    { match: /class\s+\w+/, concept: 'Class & Object', qs: [
+      ['Class vs structure in C++?', 'Class members are private by default; struct members are public by default.'],
+    ]},
+    { match: /cout|cin/, concept: 'cout/cin', qs: [
+      ['What are cout and cin?', 'cout is output stream (<< insertion), cin is input stream (>> extraction), from iostream.'],
+    ]},
+    { match: /public:|private:/, concept: 'Access specifiers', qs: [
+      ['Public vs private?', 'Public members are accessible outside class; private only inside class. This is encapsulation.'],
+    ]},
+    { match: /virtual|override/, concept: 'Polymorphism', qs: [
+      ['What is polymorphism?', 'Same function behaving differently — compile-time (overloading) and runtime (overriding with virtual).'],
+    ]},
+    { match: /:\s*public\s+\w+/, concept: 'Inheritance', qs: [
+      ['Types of inheritance?', 'Single, multiple, multilevel, hierarchical and hybrid.'],
+    ]},
+  ],
+  python: [
+    { match: /def\s+\w+/, concept: 'Functions', qs: [
+      ['What is a function in Python?', 'A reusable block defined with def. It can take parameters and return values.'],
+    ]},
+    { match: /for\s+\w+\s+in|while\s/, concept: 'Loops', qs: [
+      ['How does for loop work in Python?', 'It iterates over a sequence (list, range, string) item by item — no index needed.'],
+    ]},
+    { match: /class\s+\w+/, concept: 'OOP in Python', qs: [
+      ['What is self?', 'self refers to the current object, passed automatically as first parameter of methods.'],
+    ]},
+    { match: /\[.*\]/, concept: 'Lists', qs: [
+      ['List vs tuple?', 'List is mutable (changeable) with []; tuple is immutable with ().'],
+    ]},
+    { match: /import\s+\w+/, concept: 'Modules', qs: [
+      ['What is a module?', 'A file of Python code (functions/classes) reused via import, e.g. math, random.'],
+    ]},
+    { match: /try:|except/, concept: 'Exception Handling', qs: [
+      ['How are exceptions handled in Python?', 'try-except-finally blocks catch runtime errors so program continues gracefully.'],
+    ]},
+    { match: /print\(|input\(/, concept: 'Input/Output', qs: [
+      ['What does input() return?', 'Always a string. Convert with int() or float() for numbers.'],
+    ]},
+  ],
+  html: [
+    { match: /<html/i, concept: 'HTML structure', qs: [
+      ['What is HTML?', 'HyperText Markup Language — standard language to structure web pages using tags.'],
+      ['head vs body?', 'head contains metadata (title, links); body contains visible content.'],
+    ]},
+    { match: /<form/i, concept: 'Forms', qs: [
+      ['GET vs POST method?', 'GET sends data in URL (visible, limited); POST sends in request body (hidden, larger data).'],
+    ]},
+    { match: /<table/i, concept: 'Tables', qs: [
+      ['Table tags?', 'table = table, tr = row, th = header cell, td = data cell.'],
+    ]},
+    { match: /<a\s/i, concept: 'Links', qs: [
+      ['How to create a hyperlink?', 'Anchor tag <a href="url">text</a>. href holds destination.'],
+    ]},
+    { match: /<img/i, concept: 'Images', qs: [
+      ['Why alt attribute in img?', 'Alternative text shown if image fails to load; also helps accessibility and SEO.'],
+    ]},
+    { match: /style=|<style/i, concept: 'CSS', qs: [
+      ['Types of CSS?', 'Inline (style attribute), internal (<style> in head), external (separate .css file — best practice).'],
+    ]},
+  ],
+  sql: [
+    { match: /SELECT/i, concept: 'SELECT', qs: [
+      ['What does SELECT do?', 'Retrieves data from tables. WHERE filters rows, ORDER BY sorts, GROUP BY groups.'],
+    ]},
+    { match: /JOIN/i, concept: 'JOINs', qs: [
+      ['Types of JOIN?', 'INNER (matching rows), LEFT (all left + matching), RIGHT, FULL OUTER.'],
+    ]},
+    { match: /PRIMARY KEY/i, concept: 'Primary Key', qs: [
+      ['What is a primary key?', 'Uniquely identifies each row; cannot be NULL or duplicate.'],
+      ['Primary vs foreign key?', 'Foreign key references primary key of another table, linking tables.'],
+    ]},
+    { match: /CREATE TABLE/i, concept: 'DDL', qs: [
+      ['DDL vs DML?', 'DDL defines structure (CREATE, ALTER, DROP); DML manipulates data (INSERT, UPDATE, DELETE).'],
+    ]},
+    { match: /WHERE/i, concept: 'WHERE clause', qs: [
+      ['WHERE vs HAVING?', 'WHERE filters rows before grouping; HAVING filters groups after GROUP BY.'],
+    ]},
+  ],
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY=86400000, KEY='vivaready-srs-v1';
+function qid(lang,concept,q){const s=lang+'|'+concept+'|'+q;let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'q_'+h.toString(36);}
+const STOP=new Set('the a an and or of to in is are with for from that this it its as at by on be can'.split(' '));
+function keywords(ans,concept){const words=(concept+' '+ans).toLowerCase().replace(/[^a-z0-9+# ]/g,' ').split(/\s+/).filter(w=>w.length>=5&&!STOP.has(w));return [...new Set(words)].slice(0,6);}
+const PROBES=[c=>`Why choose this approach in ${c} over the alternative?`,c=>`What fails in ${c} if the input is empty, zero, or very large?`,c=>`Give a real example where ${c} matters in a practical.`,c=>`What is the most common mistake students make in ${c}?`];
+const ALL=[];
+for(const [lang,entries] of Object.entries(BANK)) for(const e of entries) e.qs.forEach(([q,a],i)=>{
+  ALL.push({id:qid(lang,e.concept,q),lang,topic:e.concept,q,a,tier:i===0?'fund':'applied',weight:i===0?1:1.4,keys:keywords(a,e.concept)});
+  if(i===0) ALL.push({id:qid(lang,e.concept,q+'#grill'),lang,topic:e.concept,q:PROBES[ALL.length%PROBES.length](e.concept),a,tier:'grill',weight:1.8,keys:keywords(a,e.concept),probe:true});
+});
+/* storage w/ migration */
+function migrate(raw){const base={version:1,cards:{},settings:{theme:'system',byok:''},updatedAt:Date.now()};
+ if(!raw||typeof raw!=='object')return base;
+ if(!raw.version&&raw.cards===undefined)return {...base,cards:raw};
+ return {version:1,cards:raw.cards||{},settings:{...base.settings,...(raw.settings||{})},updatedAt:raw.updatedAt||Date.now()};}
+let state; try{state=migrate(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(e){state=migrate(null);}
+const save=()=>{state.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+/* SM-2 */
+function schedule(card,rating,now=Date.now()){const c={easeFactor:2.5,intervalDays:0,repetitions:0,lastReviewed:null,nextReviewDate:now,mastery:0,lapses:0,...(card||{})};
+ const r=Math.min(4,Math.max(1,Math.round(rating)||1));c.lastReviewed=now;
+ if(r===1){c.repetitions=0;c.intervalDays=0;c.lapses++;c.easeFactor=Math.max(1.3,c.easeFactor-.2);c.nextReviewDate=now;c.mastery=.1;}
+ else if(r===2){c.intervalDays=1;c.easeFactor=Math.max(1.3,c.easeFactor-.15);c.nextReviewDate=now+DAY;c.mastery=.4;}
+ else if(r===3){c.repetitions++;c.intervalDays=c.repetitions===1?1:c.repetitions===2?6:Math.round((c.intervalDays||6)*c.easeFactor);c.nextReviewDate=now+c.intervalDays*DAY;c.mastery=.75;}
+ else{c.repetitions++;c.easeFactor=Math.min(2.8,c.easeFactor+.1);c.intervalDays=c.repetitions===1?3:c.repetitions===2?10:Math.round((c.intervalDays||10)*c.easeFactor*1.3);c.nextReviewDate=now+c.intervalDays*DAY;c.mastery=1;}
+ return c;}
+const decayed=(card,now=Date.now())=>{if(!card||!card.lastReviewed)return 0;const d=Math.max(0,(now-card.lastReviewed)/DAY);return (card.mastery||0)*Math.pow(.5,d/Math.max(2,(card.intervalDays||1)*2));};
+const isDue=(card,now=Date.now())=>!card||!card.nextReviewDate||card.nextReviewDate<=now;
+function readiness(){let num=0,den=0;const topics={};
+ for(const q of ALL){const m=decayed(state.cards[q.id]);num+=m*q.weight;den+=q.weight;
+  topics[q.lang]=topics[q.lang]||{n:0,d:0};topics[q.lang].n+=m*q.weight;topics[q.lang].d+=q.weight;}
+ const t={};for(const[k,v]of Object.entries(topics))t[k]=v.d?Math.round(v.n/v.d*100):0;
+ return {overall:den?Math.round(num/den*100):0,topics:t};}
+function riskTop(n){return [...ALL].map(q=>({...q,risk:(1-decayed(state.cards[q.id]))*q.weight*(isDue(state.cards[q.id])?1.5:1)})).sort((a,b)=>b.risk-a.risk).slice(0,n);}
+function renderDash(){const r=readiness();const due=ALL.filter(q=>state.cards[q.id]&&isDue(state.cards[q.id])).length;
+ const reviewed=Object.keys(state.cards).length;
+ const topicRows=Object.entries(r.topics).map(([k,v])=>`<div>${esc(k.toUpperCase())} — ${v}%<div class="bar"><i style="width:${v}%"></i></div></div>`).join('');
+ $('dash').innerHTML=`
+  <div class="dcard"><b>${r.overall}%</b><span>Viva Readiness (${reviewed}/${ALL.length} questions reviewed)</span><div class="bar"><i style="width:${r.overall}%"></i></div></div>
+  <div class="dcard"><b>${due}</b><span>Reviews due today</span><span>Quick 5-Min Cram targets these first.</span></div>
+  <div class="dcard"><b style="font-size:1.15rem">Per-subject readiness</b>${topicRows}</div>
+  <div class="dcard"><b style="font-size:1.15rem">Top 3 highest-risk</b><ul class="risk">${riskTop(3).map(q=>`<li>${esc(q.topic)}: ${esc(q.q)}</li>`).join('')}</ul></div>`;}
+/* theme */
+function applyTheme(th){state.settings.theme=th;save();
+ document.documentElement.dataset.theme=th==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):th;
+ document.querySelectorAll('[data-theme-set]').forEach(b=>b.classList.toggle('sel',b.dataset.themeSet===th));}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeSet)));
+applyTheme(state.settings.theme||'system');
+$('m-byok').value=state.settings.byok||'';
+$('m-byok').addEventListener('change',e=>{state.settings.byok=e.target.value;save();});
+/* session */
+let queue=[],idx=0,timerSec=0,timerLeft=0,timerInt=null,revealed=false,ratings={acc:0,clar:0,edge:0},answered=new Set();
+const CRITERIA=[['acc','Technical Accuracy'],['clar','Clarity & Structure'],['edge','Handling Edge Cases']];
+$('rubricRows').innerHTML=CRITERIA.map(([k,label])=>`<div class="row"><b>${label}</b>${[1,2,3,4].map(n=>`<button type="button" class="rate" data-crit="${k}" data-val="${n}" aria-label="${label} rating ${n}">${n}</button>`).join('')}</div>`).join('');
+document.querySelectorAll('.rate').forEach(b=>b.addEventListener('click',()=>{ratings[b.dataset.crit]=+b.dataset.val;
+ document.querySelectorAll(`.rate[data-crit="${b.dataset.crit}"]`).forEach(x=>x.classList.toggle('sel',x===b));}));
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickQuestions(){const subj=$('m-subject').value,diff=$('m-diff').value,count=+$('m-count').value;
+ let pool=ALL.filter(q=>(subj==='all'||q.lang===subj));
+ if(diff==='fund')pool=pool.filter(q=>q.tier==='fund');
+ else if(diff==='applied')pool=pool.filter(q=>q.tier!=='grill');
+ // due/high-risk first, then shuffle rest
+ const due=pool.filter(q=>state.cards[q.id]&&isDue(state.cards[q.id]));
+ const rest=shuffle(pool.filter(q=>!due.includes(q)));
+ return [...due,...rest].slice(0,count);}
+function startSession(qs){if(!qs.length){alert('No questions match. Try All subjects.');return;}
+ queue=qs;idx=0;answered=new Set();timerSec=+$('m-timer').value;
+ document.body.classList.add('viva-mode');$('session').classList.add('on');
+ showQ();$('session').scrollIntoView({behavior:'smooth'});}
+function stopTimer(){clearInterval(timerInt);timerInt=null;}
+function startTimer(){stopTimer();const el=$('sessTimer');
+ if(!timerSec){el.textContent='';return;}
+ timerLeft=timerSec;
+ const tick=()=>{el.textContent=timerLeft+'s';el.className='timer'+(timerLeft<=timerSec*.1?' pulse':timerLeft<=timerSec*.25?' amber':'');
+  if(timerLeft<=0){stopTimer();if(!revealed)reveal();return;}timerLeft--;};
+ tick();timerInt=setInterval(tick,1000);}
+function showQ(){const q=queue[idx];if(!q)return endSession();
+ revealed=false;ratings={acc:0,clar:0,edge:0};
+ document.querySelectorAll('.rate').forEach(x=>x.classList.remove('sel'));
+ $('sessProgress').textContent=`${idx+1} / ${queue.length}`;
+ $('sessMeta').textContent=`${q.lang.toUpperCase()} · ${q.topic} · ${q.tier==='grill'?'Panel Grill':q.tier==='fund'?'Fundamentals':'Applied'}`;
+ $('sessQ').textContent=q.q;$('answerBox').value='';$('interim').textContent='';
+ $('compare').classList.remove('on');$('rubric').classList.remove('on');$('followBox').classList.remove('on');
+ startTimer();}
+function reveal(){const q=queue[idx];if(!q||revealed)return;revealed=true;stopTimer();stopMic();
+ const mine=$('answerBox').value.trim();const low=mine.toLowerCase();
+ const hits=q.keys.filter(k=>low.includes(k)),miss=q.keys.filter(k=>!low.includes(k));
+ $('yourAns').textContent=mine||'(no answer recorded — say it out loud next time)';
+ $('modelAns').textContent=q.a;
+ $('keyHits').innerHTML=q.keys.map(k=>`<i class="${hits.includes(k)?'hit':'miss'}">${esc(k)}</i>`).join('');
+ $('compare').classList.add('on');$('rubric').classList.add('on');
+ if(miss.length>=Math.ceil(q.keys.length/2))showFollow(q,miss);}
+function showFollow(q,miss){const probes=[PROBES[0](q.topic),PROBES[1](q.topic)];
+ $('followBox').innerHTML=`<b>Follow-up probes</b> ${miss.length?`(missed key points: ${miss.map(esc).join(', ')})`:''}<br>• ${esc(probes[0])}<br>• ${esc(probes[1])}<br><button class="btn-o" id="addFollow" style="margin-top:.6rem;min-height:44px">Add probes to this session</button>`;
+ $('followBox').classList.add('on');
+ $('addFollow').addEventListener('click',()=>{probes.forEach((p,i)=>queue.splice(idx+1+i,0,{...q,id:q.id+'_f'+i,q:p,probe:true}));$('addFollow').disabled=true;$('addFollow').textContent='Added';});}
+function saveRating(overall){const q=queue[idx];if(!q)return;
+ const r=overall||Math.round(((ratings.acc||2)+(ratings.clar||2)+(ratings.edge||2))/3);
+ state.cards[q.id]=schedule(state.cards[q.id],r);save();answered.add(q.id);
+ if(r<=2&&revealed)showFollow(q,[]);
+ renderDash();nextQ();}
+function nextQ(){stopTimer();if(idx<queue.length-1){idx++;showQ();}else endSession();}
+function prevQ(){if(idx>0){idx--;showQ();}}
+function endSession(){stopTimer();stopMic();document.body.classList.remove('viva-mode');
+ $('session').classList.remove('on');renderDash();
+ const r=readiness();alert(`Session complete. Answered ${answered.size}/${queue.length}. Readiness now ${r.overall}%.`);}
+function exitSession(){if(queue.length&&answered.size<queue.length&&!confirm('Exit mid-session? Progress so far is saved.'))return;
+ stopTimer();stopMic();document.body.classList.remove('viva-mode');$('session').classList.remove('on');renderDash();}
+/* speech */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+function stopMic(){try{rec&&rec.stop();}catch(e){}listening=false;$('micBtn').textContent='Record answer';}
+function toggleMic(){if(!SR){$('interim').textContent='Voice input not supported in this browser — type your answer instead.';$('answerBox').focus();return;}
+ if(listening){stopMic();return;}
+ rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=true;
+ rec.onresult=e=>{let fin='',tmp='';for(const r of e.results)r.isFinal?fin+=r[0].transcript:tmp+=r[0].transcript;
+  if(fin)$('answerBox').value=($('answerBox').value+' '+fin).trim();$('interim').textContent=tmp;};
+ rec.onend=()=>{listening=false;$('micBtn').textContent='Record answer';};
+ rec.onerror=()=>{listening=false;$('micBtn').textContent='Record answer';};
+ try{rec.start();listening=true;$('micBtn').textContent='Stop recording';}catch(e){}}
+$('startMock').addEventListener('click',()=>startSession(pickQuestions()));
+$('cramBtn').addEventListener('click',()=>{const due=ALL.filter(q=>state.cards[q.id]&&isDue(state.cards[q.id]));
+ const pool=[...due,...riskTop(10).filter(q=>!due.includes(q))].slice(0,10);timerSec=60;$('m-timer').value='60';startSession(pool);});
+$('micBtn').addEventListener('click',toggleMic);
+$('revealBtn').addEventListener('click',reveal);
+$('nextBtn').addEventListener('click',nextQ);
+$('prevBtn').addEventListener('click',prevQ);
+$('exitBtn').addEventListener('click',exitSession);
+$('rateBtn').addEventListener('click',()=>saveRating(0));
+$('sbMic').addEventListener('click',toggleMic);
+$('sbReveal').addEventListener('click',reveal);
+document.querySelectorAll('[data-sbrate]').forEach(b=>b.addEventListener('click',()=>{if(!revealed)reveal();saveRating(+b.dataset.sbrate);}));
+$('hintToggle').addEventListener('click',()=>{$('hintBar').style.display='none';});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('viva-mode'))return;
+ const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+ if(e.key==='Escape'){exitSession();return;}
+ if(typing)return;
+ if(e.code==='Space'){e.preventDefault();revealed?toggleMic():reveal();}
+ else if(['1','2','3','4'].includes(e.key)){if(!revealed)reveal();saveRating(+e.key);}
+ else if(e.key==='n'||e.key==='N'||e.key==='ArrowRight')nextQ();
+ else if(e.key==='p'||e.key==='P'||e.key==='ArrowLeft')prevQ();});
+/* export / import */
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'VivaReady',exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vivaready-backup.json';a.click();URL.revokeObjectURL(a.href);});
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{try{const inc=migrate(JSON.parse(txt));
+  for(const[id,card]of Object.entries(inc.cards)){const ex=state.cards[id];
+   if(!ex||(card.lastReviewed||0)>=(ex.lastReviewed||0))state.cards[id]=card;}
+  save();renderDash();alert('Progress imported and merged.');}
+ catch(err){alert('Invalid backup file.');}});});
+renderDash();
+window.__vivaready={ALL,schedule,readiness,riskTop,state:()=>state};
+})();
+</script>
 </body>
 </html>

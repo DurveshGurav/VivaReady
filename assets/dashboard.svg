@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<rect width="1200" height="520" rx="24" fill="#F8F9FF"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="50" y="70" font-size="38" font-weight="800" fill="#141433">Mock Viva Simulator</text>
+<text x="50" y="108" font-size="21" fill="#475569">One question at a time · voice answers · rubric rating · follow-up probes</text>
+<g>
+<rect x="50" y="145" width="340" height="150" rx="20" fill="#fff" stroke="#E7E9FF"/>
+<text x="80" y="215" font-size="54" font-weight="800" fill="#4C1D95">87%</text>
+<text x="80" y="252" font-size="19" fill="#475569">Viva Readiness</text>
+<rect x="420" y="145" width="340" height="150" rx="20" fill="#fff" stroke="#E7E9FF"/>
+<text x="450" y="215" font-size="54" font-weight="800" fill="#4C1D95">12</text>
+<text x="450" y="252" font-size="19" fill="#475569">Reviews due today</text>
+<rect x="790" y="145" width="360" height="150" rx="20" fill="#fff" stroke="#E7E9FF"/>
+<text x="820" y="195" font-size="25" font-weight="700" fill="#141433">Top risk: Inheritance</text>
+<text x="820" y="235" font-size="20" fill="#475569">Quick 5-Min Cram targets</text>
+<text x="820" y="265" font-size="20" fill="#475569">overdue + high-risk first</text>
+</g>
+<rect x="50" y="330" width="1100" height="140" rx="20" fill="#fff" stroke="#E7E9FF"/>
+<text x="80" y="385" font-size="20" font-weight="700" fill="#6D28D9">JAVA · INHERITANCE · 3 / 10</text>
+<text x="80" y="430" font-size="32" font-weight="700" fill="#141433">What is inheritance in Java?</text>
+<text x="1040" y="385" font-size="34" font-weight="800" fill="#B45309">14s</text>
+</g></svg>

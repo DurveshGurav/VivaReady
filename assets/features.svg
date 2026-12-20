@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<g><rect x="30" y="40" width="260" height="240" rx="24" fill="#EDE9FE"/><text x="160" y="140" font-size="64">📓</text><text x="160" y="205" font-size="27" font-weight="800" fill="#4C1D95">Journal PDF</text><text x="160" y="240" font-size="19" fill="#475569">Cover · Index · Code · Output</text></g>
+<g><rect x="320" y="40" width="260" height="240" rx="24" fill="#DBEAFE"/><text x="450" y="140" font-size="64">🎤</text><text x="450" y="205" font-size="27" font-weight="800" fill="#1D4ED8">Mock Viva</text><text x="450" y="240" font-size="19" fill="#475569">Voice · Timer · Rubric</text></g>
+<g><rect x="610" y="40" width="260" height="240" rx="24" fill="#EDE9FE"/><text x="740" y="140" font-size="64">🧠</text><text x="740" y="205" font-size="27" font-weight="800" fill="#4C1D95">Spaced Repetition</text><text x="740" y="240" font-size="19" fill="#475569">SM-2 · Readiness %</text></g>
+<g><rect x="900" y="40" width="260" height="240" rx="24" fill="#DBEAFE"/><text x="1030" y="140" font-size="64">⌨️</text><text x="1030" y="205" font-size="27" font-weight="800" fill="#1D4ED8">Viva Mode</text><text x="1030" y="240" font-size="19" fill="#475569">Keyboard-first · Dark mode</text></g>
+</g></svg>
