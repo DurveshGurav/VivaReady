@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VivaReady — Practical Journal + Viva Generator</title>
+<meta name="description" content="Free open-source tool for Indian polytechnic & engineering students: paste code, get a formatted practical journal PDF and viva questions from your own code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm" } }</script>
+<style>
+:root{
+--background:#ffffff;--foreground:#0a0a0a;--brand:#2563c9;--brand-deep:#0f2f63;--brand-light:#5790e6;
+--accent-teal:#0b6e97;--surface:#f4f4f4;--surface-card:#fff;--ink:#0a0a0a;--ink-soft:#717784;
+--ghost:#d7dae1;--hairline:#e6e8ec;--on-brand:#fff;--radius-card:1.5rem;--radius-card-lg:2rem;--radius-pill:62.5rem;
+--ease-expo:cubic-bezier(.16,1,.3,1);--ease-quart:cubic-bezier(.25,1,.5,1);--ease-cubic:cubic-bezier(.65,0,.35,1);
+}
+html{font-size:16px}
+@media(max-width:1920px){html{font-size:.833333vw}}
+@media(max-width:1440px){html{font-size:1.111111vw}}
+@media(max-width:1024px){html{font-size:1.5625vw}}
+@media(max-width:640px){html{font-size:4.444444vw}}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--background);color:var(--foreground);font-family:"Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brand-light);outline-offset:2px}
+main{width:100%;overflow-x:clip;padding:.5rem}
+@media(min-width:640px){main{padding:.75rem}}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-soft)}
+.eyebrow i{width:.375rem;height:.375rem;border-radius:var(--radius-pill);background:var(--brand)}
+.eyebrow.light{color:rgba(255,255,255,.7)}.eyebrow.light i{background:var(--brand-light)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius-pill);padding:.875rem 1.75rem;font-size:.875rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;border:0;transition:background .3s,color .3s}
+.pill svg{width:1rem;height:1rem;transition:transform .35s var(--ease-expo)}
+.pill.light{background:#fff;color:var(--brand-deep)}.pill.light:hover{background:var(--brand-light);color:#fff}
+.pill.solid{background:var(--ink);color:#fff}.pill.solid:hover{background:var(--brand-deep)}
+.pill.brand{background:var(--brand);color:#fff}.pill.brand:hover{background:var(--brand-deep)}
+@media(min-width:769px){.pill:hover svg{transform:translateX(5px)}}
+/* clip reveal */
+.clip{display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;vertical-align:top}
+.clip>span{display:inline-block;transform:translateY(115%);opacity:0}
+.ready .hero-title .clip>span{animation:rise 1.1s var(--ease-expo) forwards;animation-delay:calc(var(--i)*140ms)}
+.ready .tagline .clip>span{animation:rise .9s var(--ease-expo) forwards;animation-delay:calc(350ms + var(--i)*110ms)}
+@keyframes rise{to{transform:translateY(0);opacity:1}}
+.stacked .clip{display:block}
+.inview .stacked .clip>span,.stacked.play .clip>span{animation:rise .95s var(--ease-expo) forwards;animation-delay:calc(var(--i)*120ms)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);transition-delay:var(--d,0ms)}
+.reveal.inview{opacity:1;transform:none}
+.reveal.scale{transform:scale(.9)}.reveal.scale.inview{transform:scale(1)}
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;background:var(--brand-deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:transform .85s var(--ease-cubic)}
+#loader.done{transform:translateY(-105%)}
+#loader .mark{display:flex;align-items:center;gap:.75rem;font-size:1.5rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em;animation:loadIn .8s var(--ease-expo)}
+@keyframes loadIn{from{opacity:0;transform:translateY(16px)}}
+#loader .track{width:10rem;height:1px;border-radius:var(--radius-pill);background:rgba(255,255,255,.2);overflow:hidden}
+#loader .fill{height:100%;background:#fff;transform-origin:left;transform:scaleX(0);animation:fill 1.08s var(--ease-cubic) .12s forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+#loader small{color:rgba(255,255,255,.6);letter-spacing:.18em;text-transform:uppercase;font-size:.65rem}
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-card-lg);background:var(--brand-deep);color:#fff;height:calc(100svh - 1rem);min-height:36rem;display:flex;flex-direction:column}
+@media(min-width:640px){.hero{height:calc(100svh - 1.5rem)}}
+.hero-bg{position:absolute;left:0;right:0;top:-16%;height:132%;z-index:-1;background:
+radial-gradient(60rem 34rem at 85% 8%,rgba(87,144,230,.55),transparent 60%),
+radial-gradient(44rem 30rem at 8% 92%,rgba(11,110,151,.6),transparent 60%),
+radial-gradient(26rem 18rem at 62% 78%,rgba(194,224,41,.16),transparent 60%),
+linear-gradient(160deg,#123a6d,#0f2f63 55%,#0a2149)}
+.hero-bg::after{content:"{ ; }  </>  ( )  [ ]  #  λ  π  ∑";position:absolute;right:2rem;top:22%;font-size:2rem;letter-spacing:.6em;color:rgba(255,255,255,.14);font-weight:500;white-space:nowrap}
+.hero-grad{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(15,47,99,.55),rgba(15,47,99,.15),rgba(15,47,99,.72))}
+header{display:flex;align-items:center;padding:1.5rem 1.5rem 0;font-size:.75rem}
+@media(min-width:640px){header{padding:2rem 2.5rem 0}}
+.nav-left{flex:1;display:none;gap:2rem}
+@media(min-width:1024px){.nav-left{display:flex}}
+.nav-left a{color:rgba(255,255,255,.9);text-transform:uppercase;letter-spacing:.08em}
+.nav-left a:hover{color:#fff}
+.brand{flex:1;display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em}
+@media(min-width:1024px){.brand{justify-content:center}}
+.brand .ball{font-size:1.25rem}
+.head-right{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:1.25rem}
+.book-btn{display:none;background:none;border:0;color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.book-btn:hover{text-decoration:underline}
+@media(min-width:640px){.book-btn{display:block}}
+.burger{width:2.5rem;height:2.5rem;border-radius:var(--radius-pill);border:0;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);display:grid;place-content:center;gap:5px}
+.burger:hover{background:rgba(255,255,255,.25)}
+.burger i{display:block;width:1rem;height:1px;background:#fff}
+.hero-title{padding:1rem 1.5rem 0;font-size:12.5vw;line-height:.85;text-transform:uppercase;white-space:nowrap}
+@media(min-width:640px){.hero-title{padding-left:2.5rem;padding-right:2.5rem}}
+.hero-bottom{margin-top:auto;padding:0 1.5rem 2rem;display:flex;flex-direction:column;gap:1.5rem}
+@media(min-width:640px){.hero-bottom{padding:0 2.5rem 2.5rem;flex-direction:row;justify-content:space-between;align-items:flex-end}}
+.tagline{font-size:2.4rem;line-height:.95;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.tagline small{display:block;font-size:.95rem;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.7);margin-top:1rem;max-width:24rem;line-height:1.5}
+.hero-cards{display:flex;align-items:flex-end;gap:1rem}
+.glass{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:var(--radius-card);padding:.75rem;box-shadow:0 1.5rem 3rem rgba(15,47,99,.35)}
+.slider{display:none;width:16rem;flex-direction:column;gap:.75rem}
+@media(min-width:768px){.slider{display:flex}}
+.slide-card{display:flex;gap:.75rem;align-items:center;transition:opacity .45s var(--ease-expo),transform .45s var(--ease-expo)}
+.slide-card.out{opacity:0;transform:translateY(16px) scale(.96)}
+.slide-ico{width:3.5rem;height:3.5rem;flex:none;border-radius:.75rem;display:grid;place-content:center;font-size:1.7rem;background:linear-gradient(140deg,var(--brand-light),var(--accent-teal))}
+.slide-card b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+.slide-card span{display:block;font-size:.7rem;text-transform:uppercase;opacity:.8;margin:.15rem 0}
+.slide-card a{font-size:.65rem;text-decoration:underline}
+.dots{display:flex;gap:.5rem;justify-content:center}
+.dots button{background:none;border:0;padding:.375rem}
+.dots i{display:block;height:.375rem;width:.375rem;border-radius:var(--radius-pill);background:rgba(255,255,255,.4);transition:all .35s var(--ease-expo)}
+.dots button.on i{width:1.25rem;background:#fff}
+.dots.dark i{background:var(--ghost)}.dots.dark button.on i{background:var(--ink)}
+.member{width:100%;max-width:20rem;display:flex;gap:.75rem}
+@media(min-width:640px){.member{width:15rem}}
+.member .big{font-size:1.875rem;line-height:1}
+.avatars{display:flex;margin:.6rem 0}
+.avatars i{width:1.25rem;height:1.25rem;border-radius:var(--radius-pill);border:1px solid rgba(15,47,99,.4);margin-left:-.5rem}
+.avatars i:first-child{margin-left:0}
+.member small{font-size:.65rem;opacity:.8}
+.member .thumb{margin-left:auto;width:4rem;aspect-ratio:3/4;border-radius:.75rem;display:grid;place-content:center;font-size:1.9rem;background:linear-gradient(160deg,#c2e029,#0b6e97)}
+/* sections */
+section{position:relative}
+.trust{background:var(--background);overflow:hidden;padding:4rem 1.5rem}
+@media(min-width:640px){.trust{padding:5rem 2.5rem}}
+.badges{display:flex;flex-direction:column;gap:1.25rem;position:relative;z-index:2}
+@media(min-width:640px){.badges{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+.pct{width:7rem;height:7rem;border-radius:var(--radius-pill);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:none}
+@media(min-width:640px){.pct{width:8rem;height:8rem}}
+.pct b{font-size:1.5rem;font-weight:500}
+.pct span{font-size:.6rem;color:var(--ink-soft);max-width:7em;line-height:1.35}
+.badge-card{max-width:28rem;display:flex;gap:1.25rem;background:var(--surface);border-radius:var(--radius-card);padding:1.5rem}
+.chip{background:#fff;border-radius:.75rem;padding:.5rem 1rem;font-size:1.25rem;font-weight:500;height:fit-content}
+.badge-card h3{font-size:1.125rem;margin-bottom:.4rem}
+.badge-card p{font-size:.75rem;color:var(--ink-soft);line-height:1.6}
+.ghost-wrap{max-width:88rem;margin:3rem auto 0;position:relative}
+.ghost{font-size:8.2vw;line-height:1.02;text-transform:uppercase;pointer-events:none;user-select:none}
+.ghost .row{display:flex;justify-content:space-between}
+.ghost .w{color:var(--ghost);display:inline-block}
+.ghost .w.ink{color:var(--ink)}
+.ghost .clip>span{transform:translateY(115%);opacity:0}
+.ghost.play .clip>span{animation:rise .7s var(--ease-expo) forwards;animation-delay:calc(var(--i)*90ms)}
+.coach{width:13rem;margin:2rem auto 0;position:relative;z-index:2}
+@media(min-width:640px){.coach{width:16rem;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);margin:0}}
+.coach figure{transform:rotate(6deg);aspect-ratio:3/4;border-radius:var(--radius-card);overflow:hidden;background:linear-gradient(160deg,var(--brand),var(--accent-teal));display:grid;place-content:center;position:relative;box-shadow:0 2rem 4rem rgba(15,47,99,.25)}
+.coach .face{font-size:6rem;transition:opacity .45s}
+.coach figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;background:rgba(15,47,99,.45);backdrop-filter:blur(8px);color:#fff;padding:.5rem .75rem}
+.coach figcaption b{font-size:.875rem;font-weight:500;display:block}
+.coach figcaption span{font-size:.65rem;opacity:.85}
+.controls{margin-top:3rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+@media(min-width:640px){.controls{margin-top:6rem}}
+.arrow-btn{width:3rem;height:3rem;border-radius:var(--radius-pill);display:grid;place-content:center;border:1px solid var(--hairline);background:transparent;color:var(--ink)}
+@media(min-width:640px){.arrow-btn{width:3.5rem;height:3.5rem}}
+.arrow-btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.arrow-btn:hover{border-color:var(--ink)}
+.arrow-btn.solid:hover{background:var(--brand-deep)}
+.arrow-btn svg{width:1.25rem;height:1.25rem;transition:transform .3s var(--ease-expo)}
+.arrow-btn.prev svg{transform:scaleX(-1)}
+@media(min-width:769px){.arrow-btn:hover svg{transform:scale(1.15)}.arrow-btn.prev:hover svg{transform:scaleX(-1) scale(1.15)}}
+.programs{background:var(--surface);padding:6rem 1.5rem}
+@media(min-width:640px){.programs{padding-left:2.5rem;padding-right:2.5rem}}
+.sec-title{font-size:3rem;line-height:.95;text-transform:uppercase;margin-top:1rem}
+.prog-list{list-style:none;padding:0;margin-top:3.5rem}
+.prog-list li{border-top:1px solid var(--hairline)}
+.prog-list li:last-child{border-bottom:1px solid var(--hairline)}
+.prog-row{display:flex;align-items:center;gap:1.5rem;padding:1.75rem 0}
+.prog-row .num{width:2.5rem;font-size:.875rem;font-weight:500;color:var(--ink-soft);flex:none}
+.prog-row h3{font-size:1.5rem}
+@media(min-width:640px){.prog-row h3{font-size:1.875rem}}
+.prog-row p{font-size:.875rem;color:var(--ink-soft);margin-top:.25rem;line-height:1.55}
+.prog-arrow{margin-left:auto;width:2.75rem;height:2.75rem;flex:none;border-radius:var(--radius-pill);border:1px solid var(--hairline);display:grid;place-content:center;opacity:.55;transition:all .4s var(--ease-expo)}
+.prog-arrow svg{width:1.1rem;height:1.1rem}
+@media(min-width:769px){.prog-row:hover .prog-arrow{transform:translateX(8px);opacity:1;background:var(--ink);color:#fff}}
+</style>
+</head>
+<body>
+<style>
+/* tool */
+.tool{background:var(--background);border-radius:var(--radius-card-lg);margin-top:-2.5rem;padding:4rem 1.5rem 5rem;z-index:1}
+@media(min-width:640px){.tool{padding-left:2.5rem;padding-right:2.5rem}}
+.tool-head{display:grid;gap:2.5rem}
+@media(min-width:768px){.tool-head{grid-template-columns:1fr 1fr;align-items:end}}
+.tool-head p.lead{color:var(--ink-soft);font-size:.95rem;line-height:1.65;max-width:26rem;margin-top:1.25rem}
+.tool-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.tiles{display:flex;align-items:flex-end;gap:1.25rem}
+.tile{flex:1;aspect-ratio:3/4;border-radius:var(--radius-card);overflow:hidden;position:relative;display:grid;place-content:center;font-size:4.5rem;transition:transform .45s var(--ease-expo)}
+.tile.clay{background:linear-gradient(160deg,#f59e0b,#b45309)}
+.tile.blue{background:linear-gradient(160deg,var(--accent-teal),var(--brand-deep));margin-bottom:2rem}
+@media(min-width:769px){.tile:hover{transform:scale(1.03)}}
+.tile figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;backdrop-filter:blur(8px);color:#fff;padding:.75rem 1rem;font-size:.65rem;line-height:1.45}
+.tile.clay figcaption{background:rgba(15,47,99,.45)}
+.tile.blue figcaption{background:rgba(11,110,151,.55)}
+.tile figcaption b{display:block;font-size:.875rem;font-weight:500}
+.grid{display:grid;gap:1rem;margin-top:3.5rem}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border-radius:var(--radius-card);padding:1.5rem}
+.card h3{font-size:1.05rem;margin-bottom:1rem}
+.field{display:block;margin-bottom:.9rem}
+.field span{display:block;font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:.4rem}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--hairline);border-radius:.75rem;background:#fff;padding:.75rem 1rem;font-size:.875rem;font-family:inherit;color:var(--ink)}
+.field textarea{font-family:ui-monospace,Consolas,monospace;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand-light);outline:2px solid rgba(87,144,230,.35)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.full{width:100%;justify-content:center}
+.plist{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--hairline);border-radius:.75rem;padding:.65rem .85rem;margin-bottom:.5rem;font-size:.85rem}
+.plist button{background:none;border:0;font-size:1rem}
+.tag{background:#e8effc;color:var(--brand);font-size:.65rem;padding:.15rem .55rem;border-radius:var(--radius-pill);font-weight:500;text-transform:uppercase}
+.tabs{display:flex;gap:.5rem;margin-top:1rem}
+.tabs button{flex:1;padding:.7rem;border-radius:var(--radius-pill);border:1px solid var(--hairline);background:#fff;font-weight:500}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.muted{color:var(--ink-soft);font-size:.875rem;line-height:1.6}
+/* journal sheet */
+.sheet{background:#fff;color:#111;border:1px solid var(--hairline);border-radius:var(--radius-card);padding:2.5rem 2rem;margin-top:1.5rem;box-shadow:0 1.5rem 3.5rem rgba(15,47,99,.12);font-family:Georgia,'Times New Roman',serif}
+.cover{text-align:center;padding:2.5rem 0 2rem;border-bottom:3px double #111;margin-bottom:2rem}
+.cover h1{font-size:2.2rem;text-transform:uppercase;letter-spacing:.08em;margin:.8rem 0 .3rem}
+.cover h2{font-size:1.2rem}.cover h3{color:#444;font-size:1.05rem}
+.cover table{margin:1.8rem auto 0;border-collapse:collapse}
+.cover td{border:1px solid #111;padding:.55rem 1.6rem;text-align:left}
+.cover td:first-child{font-weight:700;background:#f3f4f6}
+.index-title{text-align:center;text-transform:uppercase;letter-spacing:.15em;margin-bottom:1rem}
+.index-table{width:100%;border-collapse:collapse}
+.index-table th,.index-table td{border:1px solid #111;padding:.55rem .75rem;text-align:left;font-size:.9rem}
+.index-table th{background:#f3f4f6}
+.practical{margin-top:2.5rem}
+.practical h2{text-align:center;text-decoration:underline}
+.practical h3{text-align:center;margin:.4rem 0 1rem}
+.practical h4{margin:1.2rem 0 .35rem;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em}
+.practical p{line-height:1.65;text-align:justify}
+pre.code,pre.output{background:#f8fafc;border:1px solid #cbd5e1;border-radius:.5rem;padding:1rem;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.55;overflow-x:auto;white-space:pre-wrap}
+pre.output{background:#111827;color:#a7f3d0;border-color:#111827}
+.viva-card{border:1px solid var(--hairline);border-radius:1rem;padding:1rem 1.15rem;margin-bottom:.75rem;cursor:pointer;font-family:"Onest",system-ui,sans-serif;transition:border-color .3s,transform .3s var(--ease-expo)}
+.viva-card:hover{border-color:var(--brand-light)}
+@media(min-width:769px){.viva-card:hover{transform:translateY(-3px)}}
+.viva-q{font-weight:500;line-height:1.5;margin-top:.4rem}
+.viva-a{display:none;margin-top:.7rem;color:#065f46;background:#ecfdf5;border-radius:.6rem;padding:.7rem .85rem;line-height:1.55;font-size:.92rem}
+.viva-card.open .viva-a{display:block}
+/* stats / testimonials / footer */
+.stats{background:var(--brand-deep);color:#fff;border-radius:var(--radius-card-lg);margin-top:.75rem;padding:5rem 1.5rem}
+@media(min-width:640px){.stats{padding-left:2.5rem;padding-right:2.5rem}}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem 2rem;margin-top:4rem}
+@media(min-width:1024px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{border-top:1px solid rgba(255,255,255,.2);padding-top:1.25rem}
+.stat b{font-size:3.75rem;font-weight:500;letter-spacing:-.02em;line-height:1}
+@media(min-width:640px){.stat b{font-size:4.5rem}}
+.stat span{display:block;color:rgba(255,255,255,.65);font-size:.875rem;margin-top:.75rem}
+.testi{background:var(--background);padding:5rem 1.5rem}
+@media(min-width:640px){.testi{padding:6rem 2.5rem}}
+.testi-grid{display:grid;gap:1.25rem;margin-top:3.5rem;list-style:none;padding:0}
+@media(min-width:768px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+.testi-card{background:var(--surface);border-radius:var(--radius-card);padding:1.75rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;transition:transform .45s var(--ease-expo)}
+@media(min-width:769px){.testi-card:hover{transform:translateY(-8px)}}
+.testi-card .q{font-size:2.25rem;color:var(--brand);line-height:1}
+.testi-card blockquote{font-size:1.125rem;line-height:1.6;margin-top:1rem}
+.testi-card figcaption{border-top:1px solid var(--hairline);padding-top:1rem;margin-top:1.5rem}
+.testi-card figcaption span{display:block;color:var(--ink-soft);font-size:.875rem}
+footer{background:var(--brand-deep);color:#fff;border-radius:var(--radius-card-lg);margin-top:.75rem;padding:3.5rem 1.5rem}
+@media(min-width:640px){footer{padding:4rem 2.5rem}}
+.cta{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:3.5rem}
+@media(min-width:640px){.cta{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+.cta .big{font-size:3.75rem;line-height:.92;text-transform:uppercase;margin-top:1rem}
+.foot-grid{display:grid;gap:2.5rem;padding:3.5rem 0}
+@media(min-width:768px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.foot-grid p,.foot-grid address{color:rgba(255,255,255,.65);font-size:.875rem;line-height:1.65;font-style:normal;margin-top:1rem}
+.foot-grid h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.5);font-weight:500;margin-bottom:1rem}
+.foot-grid ul{list-style:none;padding:0;display:grid;gap:.75rem;font-size:.875rem;color:rgba(255,255,255,.8)}
+.foot-grid a:hover{color:#fff}
+.bottom-bar{border-top:1px solid rgba(255,255,255,.15);padding-top:2rem;display:flex;flex-direction:column;gap:1.25rem;font-size:.875rem;color:rgba(255,255,255,.6)}
+@media(min-width:640px){.bottom-bar{flex-direction:row;justify-content:space-between;align-items:center}}
+.bottom-bar nav{display:flex;gap:1.25rem}
+/* menu overlay */
+#menu{position:fixed;inset:0;z-index:70;pointer-events:none}
+#menu .backdrop{position:absolute;inset:0;background:var(--brand-deep);opacity:0;transition:opacity .5s}
+#menu.open{pointer-events:auto}
+#menu.open .backdrop{opacity:1}
+#menu .panel{position:relative;height:100%;display:flex;flex-direction:column;padding:2rem 2rem;color:#fff;opacity:0;transform:translateY(-24px);transition:all .55s var(--ease-expo)}
+#menu.open .panel{opacity:1;transform:none}
+.menu-top{display:flex;justify-content:space-between;align-items:center}
+.close-btn{width:2.5rem;height:2.5rem;border-radius:var(--radius-pill);border:0;background:rgba(255,255,255,.15);color:#fff;display:grid;place-content:center}
+.close-btn:hover{background:rgba(255,255,255,.25)}
+.close-btn svg{width:1.1rem;height:1.1rem;transition:transform .4s var(--ease-expo)}
+@media(min-width:769px){.close-btn:hover svg{transform:rotate(90deg)}}
+.menu-nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.menu-nav a{font-size:3rem;font-weight:500;letter-spacing:-.02em;opacity:0;transform:translateY(28px);transition:all .6s var(--ease-expo)}
+@media(min-width:640px){.menu-nav a{font-size:4.5rem}}
+#menu.open .menu-nav a{opacity:1;transform:none}
+.menu-nav a:hover{color:var(--brand-light)}
+.menu-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:2rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--ink);color:#fff;padding:.8rem 1.4rem;border-radius:var(--radius-pill);font-size:.875rem;z-index:120;transition:transform .5s var(--ease-expo);box-shadow:0 1rem 2.5rem rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{
+body{background:#fff}main{padding:0}
+.no-print,#loader,#menu,.toast{display:none!important}
+.sheet{box-shadow:none;border:0;border-radius:0;margin:0;padding:0}
+body[data-print="journal"] .viva-sheet{display:none}
+body[data-print="viva"] .journal-sheet{display:none}
+.viva-a{display:block}
+.practical{page-break-before:always}
+}
+</style>
+<div id="loader" aria-hidden="true">
+  <div class="mark"><span>🎓</span> VivaReady</div>
+  <div class="track"><div class="fill"></div></div>
+  <small>Journal · Viva · Done</small>
+</div>
+
+<div id="menu" aria-hidden="true">
+  <div class="backdrop" data-close-menu></div>
+  <div class="panel">
+    <div class="menu-top">
+      <div class="brand"><span class="ball">🎓</span> VivaReady</div>
+      <button class="close-btn" data-close-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="menu-nav">
+      <a href="#tool" style="transition-delay:120ms">The Tool</a>
+      <a href="#how" style="transition-delay:190ms">How It Works</a>
+      <a href="#subjects" style="transition-delay:260ms">Subjects</a>
+      <a href="#reviews" style="transition-delay:330ms">Reviews</a>
+      <a href="#contact" style="transition-delay:400ms">Contact</a>
+    </nav>
+    <div class="menu-bottom">
+      <a class="pill light" href="#tool">Open the tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span style="color:rgba(255,255,255,.7);font-size:.875rem">Free · Open source · No login</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div><div class="hero-grad"></div>
+  <header>
+    <nav class="nav-left"><a href="#how">How it works</a><a href="#subjects">Subjects</a></nav>
+    <div class="brand"><span class="ball">🎓</span> VivaReady</div>
+    <div class="head-right">
+      <button class="book-btn" data-goto="#tool">Open the tool</button>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </header>
+  <h1 class="hero-title" id="heroTitle">Journal Done. Viva Ready.</h1>
+  <div class="hero-bottom">
+    <div class="tagline" id="tagline">
+      <span class="clip" style="--i:0"><span>Paste Code,</span></span>
+      <span class="clip" style="--i:1"><span>Print Journal</span></span>
+      <small>For polytechnic &amp; engineering students in India. Paste your practical code — get a formatted journal PDF and viva questions from your own code. Free, no login, data stays in your browser.</small>
+    </div>
+    <div class="hero-cards">
+      <div class="slider reveal" style="--d:650ms" id="heroSlider">
+        <div class="glass slide-card" id="slideCard"></div>
+        <div class="dots" id="slideDots"></div>
+      </div>
+      <article class="glass member reveal" style="--d:780ms">
+        <div>
+          <div class="big">6</div>
+          <div class="avatars"><i style="background:#5790e6"></i><i style="background:#c2e029"></i><i style="background:#0b6e97"></i><i style="background:#fff"></i></div>
+          <small>Languages supported<br>Java · C · C++ · Python · HTML · SQL</small>
+        </div>
+        <div class="thumb">📓</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / GHOST CAROUSEL -->
+<section class="trust" id="subjects">
+  <div class="badges">
+    <div class="pct reveal scale"><b>100%</b><span>Free &amp; open source, forever</span></div>
+    <article class="badge-card reveal" style="--d:120ms">
+      <div class="chip">#01</div>
+      <div><h3>Built for real student life</h3>
+      <p>Journal submission tomorrow? Viva sir asking from your own code? VivaReady turns the code you already have into both — in minutes, on your phone.</p></div>
+    </article>
+  </div>
+  <div class="ghost-wrap">
+    <h2 class="ghost" id="ghost"></h2>
+    <div class="coach reveal" style="--d:100ms">
+      <figure>
+        <div class="face" id="coachFace">☕</div>
+        <figcaption><b id="coachName">Java Programming</b><span id="coachRole">OOP · Swing · Collections</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="arrow-btn prev" id="ghostPrev" aria-label="Previous subject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="dots dark" id="ghostDots"></div>
+    <button class="arrow-btn solid" id="ghostNext" aria-label="Next subject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="programs" id="how">
+  <span class="eyebrow"><i></i>How it works</span>
+  <h2 class="sec-title stacked" data-stacked="Paste it.|Print it.|Pass viva."></h2>
+  <ul class="prog-list">
+    <li class="reveal" style="--d:0ms"><a class="prog-row" href="#tool"><span class="num">01</span><div><h3>Add your details</h3><p>Name, roll no, class, subject, college — saved in your browser, typed once.</p></div><span class="prog-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li class="reveal" style="--d:90ms"><a class="prog-row" href="#tool"><span class="num">02</span><div><h3>Paste each practical</h3><p>Aim, theory, code, output, conclusion. Add as many practicals as your journal needs.</p></div><span class="prog-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li class="reveal" style="--d:180ms"><a class="prog-row" href="#tool"><span class="num">03</span><div><h3>Print the journal PDF</h3><p>Cover page, index with date &amp; signature columns, and every practical formatted college-style.</p></div><span class="prog-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li class="reveal" style="--d:270ms"><a class="prog-row" href="#tool"><span class="num">04</span><div><h3>Practice your viva</h3><p>Questions detected from your own code — inheritance, pointers, joins — with short answers. Tap to reveal.</p></div><span class="prog-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ul>
+</section>
+
+<!-- TOOL -->
+<section class="tool" id="tool">
+  <div class="tool-head">
+    <div>
+      <span class="eyebrow"><i></i>The tool</span>
+      <h2 class="sec-title stacked" data-stacked="Your journal,|ready tonight"></h2>
+      <p class="lead">Everything runs in your browser. No account, no upload, no cost — your code never leaves your phone or PC.</p>
+      <div class="tool-actions">
+        <button class="pill solid" id="sampleBtn">▶ Try with example</button>
+        <button class="pill brand" id="printJournal">🖨️ Journal PDF</button>
+        <button class="pill" id="printViva" style="background:var(--surface)">🎤 Viva sheet</button>
+      </div>
+    </div>
+    <div class="tiles">
+      <figure class="tile clay reveal"><span>📓</span><figcaption><b>Journal PDF</b>Cover, index &amp; formatted practicals, print-ready A4.</figcaption></figure>
+      <figure class="tile blue reveal" style="--d:140ms"><span>🎤</span><figcaption><b>Viva Cards</b>Questions from your own code, answers one tap away.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="grid no-print">
+    <div class="card">
+      <h3>1️⃣ Your details</h3>
+      <label class="field"><span>Name</span><input id="p-name" placeholder="Your full name"></label>
+      <div class="row2">
+        <label class="field"><span>Roll No.</span><input id="p-roll" placeholder="42"></label>
+        <label class="field"><span>Class / Div</span><input id="p-cls" placeholder="SY Diploma — AIML"></label>
+      </div>
+      <label class="field"><span>Subject</span><input id="p-subject" placeholder="Java Programming"></label>
+      <label class="field"><span>College</span><input id="p-college" placeholder="Your college name"></label>
+    </div>
+    <div class="card">
+      <h3>2️⃣ Add a practical</h3>
+      <div class="row2">
+        <label class="field"><span>Practical No.</span><input id="f-no" placeholder="1"></label>
+        <label class="field"><span>Language</span>
+          <select id="f-language">
+            <option value="java">Java</option><option value="c">C</option><option value="cpp">C++</option>
+            <option value="python">Python</option><option value="html">HTML/CSS</option><option value="sql">SQL</option>
+          </select></label>
+      </div>
+      <label class="field"><span>Title</span><input id="f-title" placeholder="Write a program to..."></label>
+      <label class="field"><span>Aim</span><textarea id="f-aim" rows="2" placeholder="To write a program..."></textarea></label>
+      <label class="field"><span>Theory (optional)</span><textarea id="f-theory" rows="3" placeholder="Short theory..."></textarea></label>
+      <label class="field"><span>Code</span><textarea id="f-code" rows="8" placeholder="Paste your code here"></textarea></label>
+      <label class="field"><span>Output</span><textarea id="f-output" rows="3" placeholder="Paste program output"></textarea></label>
+      <label class="field"><span>Conclusion</span><textarea id="f-conclusion" rows="2" placeholder="Thus, we successfully..."></textarea></label>
+      <button class="pill brand full" id="saveBtn">➕ Save practical</button>
+    </div>
+    <div class="card">
+      <h3>3️⃣ Your practicals (<span id="count">0</span>)</h3>
+      <div id="plist"></div>
+      <div class="tabs">
+        <button id="tabJournal" class="on">📓 Journal preview</button>
+        <button id="tabViva">🎤 Viva (<span id="vivaCount">0</span>)</button>
+      </div>
+      <p class="muted" style="margin-top:1rem">Tip: one practical at a time, exactly like your journal. Edit with ✏️, delete with 🗑️. Everything auto-saves in this browser.</p>
+    </div>
+  </div>
+
+  <section class="sheet journal-sheet" id="journalSheet"></section>
+  <section class="sheet viva-sheet" id="vivaSheet" hidden></section>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <span class="eyebrow light"><i></i>By the numbers</span>
+  <h2 class="sec-title stacked" data-stacked="Small tool.|Serious marks."></h2>
+  <div class="stat-grid">
+    <div class="stat reveal" style="--d:0ms"><b>6</b><span>Languages supported</span></div>
+    <div class="stat reveal" style="--d:110ms"><b>100+</b><span>Viva questions &amp; answers</span></div>
+    <div class="stat reveal" style="--d:220ms"><b>₹0</b><span>Free forever, open source</span></div>
+    <div class="stat reveal" style="--d:330ms"><b>2</b><span>PDFs — journal + viva sheet</span></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="reviews">
+  <span class="eyebrow"><i></i>What students say</span>
+  <h2 class="sec-title stacked" data-stacked="Loved in|the classroom"></h2>
+  <ul class="testi-grid">
+    <li class="reveal" style="--d:0ms"><figure class="testi-card"><div><div class="q">“</div><blockquote>Journal was due next morning. Pasted 10 practicals, printed at the xerox shop, submitted. Sir didn't say a word.</blockquote></div><figcaption><b>SY Diploma student</b><span>Java Programming</span></figcaption></figure></li>
+    <li class="reveal" style="--d:120ms"><figure class="testi-card"><div><div class="q">“</div><blockquote>Viva questions came from my own code — inheritance, Scanner, loops. Exactly what ma'am asked.</blockquote></div><figcaption><b>Polytechnic student</b><span>OOP with Java</span></figcaption></figure></li>
+    <li class="reveal" style="--d:240ms"><figure class="testi-card"><div><div class="q">“</div><blockquote>No login, works on my phone, free. This is how student tools should be.</blockquote></div><figcaption><b>Engineering student</b><span>Web Development</span></figcaption></figure></li>
+  </ul>
+  <p class="muted" style="margin-top:1rem;font-size:.75rem">Illustrative quotes — real student stories will replace these after launch.</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="cta">
+    <div>
+      <span class="eyebrow light"><i></i>Get started</span>
+      <p class="big stacked" data-stacked="Ready for|viva?"></p>
+    </div>
+    <button class="pill light reveal" style="--d:150ms" data-goto="#tool">Open the tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="foot-grid">
+    <div>
+      <div class="brand" style="justify-content:flex-start"><span class="ball">🎓</span> VivaReady</div>
+      <p>A free, open-source practical journal + viva generator for polytechnic &amp; engineering students in India.</p>
+      <address>Made by students, for students 🇮🇳<br>MIT License — use it, fork it, improve it.</address>
+    </div>
+    <nav><h4>Tool</h4><ul><li><a href="#tool">Journal generator</a></li><li><a href="#tool">Viva cards</a></li><li><a href="#how">How it works</a></li></ul></nav>
+    <nav><h4>Subjects</h4><ul><li><a href="#subjects">Java</a></li><li><a href="#subjects">C / C++</a></li><li><a href="#subjects">Python</a></li><li><a href="#subjects">HTML &amp; SQL</a></li></ul></nav>
+    <nav><h4>Project</h4><ul><li><a href="#reviews">Reviews</a></li><li><a href="#top">Back to top</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  </div>
+  <div class="bottom-bar">
+    <span>© 2026 VivaReady. Free &amp; open source (MIT).</span>
+    <nav><a href="#tool">Tool</a><a href="#how">How it works</a><a href="#subjects">Subjects</a></nav>
+  </div>
+</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script type="module">
+import Lenis from 'lenis';
+window.scrollTo(0,0);
+/* adaptive rem scale-up above 1920 */
+const scaleUp=()=>{const FONT_BASE=16,BASE_W=1920,COEF=.6666;
+const reduction=((BASE_W-innerWidth)/BASE_W)*100*COEF;
+const size=FONT_BASE-(FONT_BASE*reduction)/100;
+if(size>FONT_BASE)document.documentElement.style.fontSize=size+'px';
+else document.documentElement.style.removeProperty('font-size');};
+addEventListener('resize',scaleUp);scaleUp();
+/* Lenis smooth scroll */
+let lenis=null;
+try{lenis=new Lenis({smoothWheel:true});
+const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}catch(e){}
+const lock=v=>{if(lenis)v?lenis.stop():lenis.start();
+document.documentElement.style.overflow=v?'hidden':'';};
+const goto=sel=>{const el=document.querySelector(sel);if(!el)return;
+if(lenis)lenis.scrollTo(el,{offset:-8});else el.scrollIntoView({behavior:'smooth'});};
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+const href=a.getAttribute('href');if(href.length>1&&document.querySelector(href)){e.preventDefault();closeMenu();goto(href);}}));
+/* hero title word reveal */
+const title=document.getElementById('heroTitle');
+title.innerHTML=title.textContent.trim().split(/\s+/).map((w,i)=>
+`<span class="clip" style="--i:${i}"><span>${w}</span></span>`).join(' ');
+/* stacked lines */
+document.querySelectorAll('[data-stacked]').forEach(el=>{
+el.innerHTML=el.dataset.stacked.split('|').map((l,i)=>
+`<span class="clip" style="--i:${i}"><span>${l}</span></span>`).join('');});
+/* in-view reveals (once) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+if(e.isIntersecting){e.target.classList.add('inview');
+const s=e.target.querySelector?.('.stacked');if(s)s.classList.add('play');
+if(e.target.classList.contains('stacked'))e.target.classList.add('play');
+io.unobserve(e.target);}}),{threshold:.18});
+document.querySelectorAll('.reveal,.stacked').forEach(el=>io.observe(el));
+/* hero parallax */
+const heroBg=document.getElementById('heroBg');
+const parallax=()=>{const y=Math.min(scrollY/innerHeight,1);
+heroBg.style.transform=`translateY(${y*12}%)`;};
+addEventListener('scroll',parallax,{passive:true});parallax();
+/* loader */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+lock(true);
+let loaderDone=false;
+const finishLoader=()=>{if(loaderDone)return;loaderDone=true;
+document.body.classList.add('ready');lock(false);
+const l=document.getElementById('loader');l.classList.add('done');
+setTimeout(()=>l.remove(),reduced?50:900);startSlider();};
+const MIN=reduced?200:1200;
+if(document.readyState==='complete')setTimeout(finishLoader,MIN);
+else{addEventListener('load',()=>setTimeout(finishLoader,MIN));
+setTimeout(finishLoader,reduced?400:2600);}
+/* menu */
+const menu=document.getElementById('menu');
+function openMenu(){menu.classList.add('open');menu.setAttribute('aria-hidden','false');lock(true);}
+function closeMenu(){if(!menu.classList.contains('open'))return;
+menu.classList.remove('open');menu.setAttribute('aria-hidden','true');lock(false);}
+document.getElementById('burger').addEventListener('click',openMenu);
+menu.querySelectorAll('[data-close-menu]').forEach(el=>el.addEventListener('click',closeMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+/* hero feature slider */
+const SLIDES=[
+{ico:'📓',brand:'Journal Generator',title:'Cover · Index · Practicals',cta:'Make my journal'},
+{ico:'🎤',brand:'Viva Cards',title:'Questions from your code',cta:'Practice viva'},
+{ico:'🖨️',brand:'Print Ready',title:'A4 PDF, xerox-shop friendly',cta:'Print / Save PDF'}];
+let slideI=0,slideTimer=null;
+const slideCard=document.getElementById('slideCard'),slideDots=document.getElementById('slideDots');
+function renderSlide(){const s=SLIDES[slideI];
+slideCard.innerHTML=`<div class="slide-ico">${s.ico}</div><div><b>${s.brand}</b><span>${s.title}</span><a href="#tool">${s.cta} →</a></div>`;
+slideDots.innerHTML=SLIDES.map((_,i)=>`<button class="${i===slideI?'on':''}" aria-label="Slide ${i+1}"><i></i></button>`).join('');
+slideDots.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{slideI=i;renderSlide();restartSlider();}));}
+function nextSlide(){slideCard.classList.add('out');
+setTimeout(()=>{slideI=(slideI+1)%SLIDES.length;renderSlide();slideCard.classList.remove('out');},380);}
+function restartSlider(){clearInterval(slideTimer);slideTimer=setInterval(nextSlide,3800);}
+function startSlider(){renderSlide();restartSlider();}
+renderSlide();
+/* ghost carousel */
+const GHOST=[
+{words:['Expert','Result-','Driven','Coaching'],face:'☕',name:'Java Programming',role:'OOP · Swing · Collections'},
+{words:['Sharper','Faster','Stronger','Code'],face:'🐍',name:'Python & C',role:'Loops · Pointers · Functions'},
+{words:['Future','Toppers','Start','Here'],face:'🌐',name:'HTML & SQL',role:'Forms · Tables · Joins'}];
+let ghostI=0;
+const ghostEl=document.getElementById('ghost'),ghostDots=document.getElementById('ghostDots');
+function renderGhost(){const g=GHOST[ghostI];
+const w=(word,i)=>`<span class="w ${i===2?'ink':''}"><span class="clip" style="--i:${i}"><span>${word}</span></span></span>`;
+ghostEl.innerHTML=`<div class="row">${w(g.words[0],0)}${w(g.words[1],1)}</div><div class="row">${w(g.words[2],2)}${w(g.words[3],3)}</div>`;
+ghostEl.classList.remove('play');void ghostEl.offsetWidth;ghostEl.classList.add('play');
+const face=document.getElementById('coachFace');face.style.opacity=0;
+setTimeout(()=>{face.textContent=g.face;face.style.opacity=1;
+document.getElementById('coachName').textContent=g.name;
+document.getElementById('coachRole').textContent=g.role;},220);
+ghostDots.innerHTML=GHOST.map((_,i)=>`<button class="${i===ghostI?'on':''}" aria-label="Subject ${i+1}"><i></i></button>`).join('');
+ghostDots.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{ghostI=i;renderGhost();}));}
+document.getElementById('ghostPrev').addEventListener('click',()=>{ghostI=(ghostI+GHOST.length-1)%GHOST.length;renderGhost();});
+document.getElementById('ghostNext').addEventListener('click',()=>{ghostI=(ghostI+1)%GHOST.length;renderGhost();});
+renderGhost();
+/* toast */
+const toastEl=document.getElementById('toast');let toastT;
+const toast=msg=>{toastEl.textContent=msg;toastEl.classList.add('show');
+clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2600);};
+// VivaReady question bank v1 — rule-based, no AI cost, works offline.
+// Each entry: concept detected in code -> questions with short answers.
+const BANK = {
+  java: [
+    { match: /class\s+\w+/, concept: 'Class & Object', qs: [
+      ['What is a class?', 'A class is a blueprint/template that defines properties (fields) and behaviour (methods) of objects.'],
+      ['What is an object?', 'An object is an instance of a class, created with the new keyword, stored in heap memory.'],
+    ]},
+    { match: /extends\s+\w+/, concept: 'Inheritance', qs: [
+      ['What is inheritance?', 'Inheritance lets a child class reuse fields and methods of a parent class using extends. It supports code reuse.'],
+      ['Which class is the parent of all Java classes?', 'java.lang.Object. Every class implicitly extends Object.'],
+    ]},
+    { match: /interface\s+\w+|implements\s+\w+/, concept: 'Interface', qs: [
+      ['What is an interface?', 'An interface is a contract of abstract methods. A class implements it and must define all its methods.'],
+      ['Why use interfaces?', 'For abstraction and multiple inheritance of type — a class can implement many interfaces.'],
+    ]},
+    { match: /public\s+static\s+void\s+main/, concept: 'main method', qs: [
+      ['Why is main() public static void?', 'public so JVM can call it, static so no object is needed, void because it returns nothing. String[] args takes command-line arguments.'],
+    ]},
+    { match: /for\s*\(|while\s*\(/, concept: 'Loops', qs: [
+      ['Difference between for and while loop?', 'for is used when iterations are known; while when the condition decides. do-while runs at least once.'],
+    ]},
+    { match: /\[\]/, concept: 'Arrays', qs: [
+      ['What is an array?', 'A fixed-size collection of same-type elements stored in contiguous memory, accessed by index starting at 0.'],
+    ]},
+    { match: /try\s*\{|catch\s*\(/, concept: 'Exception Handling', qs: [
+      ['What is exception handling?', 'Handling runtime errors with try-catch-finally so the program does not crash. finally always executes.'],
+      ['Checked vs unchecked exception?', 'Checked are verified at compile time (IOException); unchecked occur at runtime (NullPointerException).'],
+    ]},
+    { match: /Scanner|BufferedReader/, concept: 'Input', qs: [
+      ['How do you take user input in Java?', 'Using Scanner (java.util) with nextInt(), nextLine() etc., or BufferedReader for faster input.'],
+    ]},
+    { match: /static\s/, concept: 'static keyword', qs: [
+      ['What does static mean?', 'Static members belong to the class, not objects. One copy shared by all objects; called as ClassName.method().'],
+    ]},
+    { match: /this\./, concept: 'this keyword', qs: [
+      ['What is the this keyword?', 'this refers to the current object. Used to differentiate instance variables from parameters with the same name.'],
+    ]},
+    { match: /String/, concept: 'Strings', qs: [
+      ['Why are Strings immutable in Java?', 'For security, caching (string pool) and thread safety. Any change creates a new String object.'],
+      ['== vs equals() for Strings?', '== compares references (memory address); equals() compares actual content. Always use equals() for values.'],
+    ]},
+    { match: /JFrame|JPanel|JButton/, concept: 'Swing GUI', qs: [
+      ['What is Java Swing?', 'A GUI toolkit (javax.swing) to build desktop windows with components like JFrame, JButton, JLabel.'],
+      ['What is an event listener?', 'Code that runs when user acts — e.g. ActionListener runs on button click.'],
+    ]},
+  ],
+  c: [
+    { match: /printf|scanf/, concept: 'printf/scanf', qs: [
+      ['Difference between printf and scanf?', 'printf prints formatted output; scanf reads formatted input. scanf needs & (address) for variables.'],
+    ]},
+    { match: /for\s*\(|while\s*\(/, concept: 'Loops', qs: [
+      ['Entry-controlled vs exit-controlled loop?', 'for/while check condition first (entry); do-while checks after, so body runs at least once (exit).'],
+    ]},
+    { match: /\*\w+|&\w+/, concept: 'Pointers', qs: [
+      ['What is a pointer?', 'A variable that stores the memory address of another variable. * dereferences, & gives address.'],
+    ]},
+    { match: /struct\s+\w+/, concept: 'Structures', qs: [
+      ['What is a structure?', 'A user-defined type grouping different data types under one name. Members accessed with dot operator.'],
+    ]},
+    { match: /malloc|calloc|free/, concept: 'Dynamic Memory', qs: [
+      ['malloc vs calloc?', 'malloc allocates uninitialized memory; calloc allocates and zero-initializes. free() releases memory.'],
+    ]},
+    { match: /#include/, concept: 'Header files', qs: [
+      ['Why #include<stdio.h>?', 'It includes declarations of standard input/output functions like printf and scanf.'],
+    ]},
+    { match: /int\s+main/, concept: 'main function', qs: [
+      ['Why does main return int?', 'It returns exit status to the OS. return 0 means successful execution.'],
+    ]},
+    { match: /\[\]/, concept: 'Arrays', qs: [
+      ['What is an array in C?', 'Collection of same-type elements in contiguous memory. Name of array is address of first element.'],
+    ]},
+  ],
+  cpp: [
+    { match: /class\s+\w+/, concept: 'Class & Object', qs: [
+      ['Class vs structure in C++?', 'Class members are private by default; struct members are public by default.'],
+    ]},
+    { match: /cout|cin/, concept: 'cout/cin', qs: [
+      ['What are cout and cin?', 'cout is output stream (<< insertion), cin is input stream (>> extraction), from iostream.'],
+    ]},
+    { match: /public:|private:/, concept: 'Access specifiers', qs: [
+      ['Public vs private?', 'Public members are accessible outside class; private only inside class. This is encapsulation.'],
+    ]},
+    { match: /virtual|override/, concept: 'Polymorphism', qs: [
+      ['What is polymorphism?', 'Same function behaving differently — compile-time (overloading) and runtime (overriding with virtual).'],
+    ]},
+    { match: /:\s*public\s+\w+/, concept: 'Inheritance', qs: [
+      ['Types of inheritance?', 'Single, multiple, multilevel, hierarchical and hybrid.'],
+    ]},
+  ],
+  python: [
+    { match: /def\s+\w+/, concept: 'Functions', qs: [
+      ['What is a function in Python?', 'A reusable block defined with def. It can take parameters and return values.'],
+    ]},
+    { match: /for\s+\w+\s+in|while\s/, concept: 'Loops', qs: [
+      ['How does for loop work in Python?', 'It iterates over a sequence (list, range, string) item by item — no index needed.'],
+    ]},
+    { match: /class\s+\w+/, concept: 'OOP in Python', qs: [
+      ['What is self?', 'self refers to the current object, passed automatically as first parameter of methods.'],
+    ]},
+    { match: /\[.*\]/, concept: 'Lists', qs: [
+      ['List vs tuple?', 'List is mutable (changeable) with []; tuple is immutable with ().'],
+    ]},
+    { match: /import\s+\w+/, concept: 'Modules', qs: [
+      ['What is a module?', 'A file of Python code (functions/classes) reused via import, e.g. math, random.'],
+    ]},
+    { match: /try:|except/, concept: 'Exception Handling', qs: [
+      ['How are exceptions handled in Python?', 'try-except-finally blocks catch runtime errors so program continues gracefully.'],
+    ]},
+    { match: /print\(|input\(/, concept: 'Input/Output', qs: [
+      ['What does input() return?', 'Always a string. Convert with int() or float() for numbers.'],
+    ]},
+  ],
+  html: [
+    { match: /<html/i, concept: 'HTML structure', qs: [
+      ['What is HTML?', 'HyperText Markup Language — standard language to structure web pages using tags.'],
+      ['head vs body?', 'head contains metadata (title, links); body contains visible content.'],
+    ]},
+    { match: /<form/i, concept: 'Forms', qs: [
+      ['GET vs POST method?', 'GET sends data in URL (visible, limited); POST sends in request body (hidden, larger data).'],
+    ]},
+    { match: /<table/i, concept: 'Tables', qs: [
+      ['Table tags?', 'table = table, tr = row, th = header cell, td = data cell.'],
+    ]},
+    { match: /<a\s/i, concept: 'Links', qs: [
+      ['How to create a hyperlink?', 'Anchor tag <a href="url">text</a>. href holds destination.'],
+    ]},
+    { match: /<img/i, concept: 'Images', qs: [
+      ['Why alt attribute in img?', 'Alternative text shown if image fails to load; also helps accessibility and SEO.'],
+    ]},
+    { match: /style=|<style/i, concept: 'CSS', qs: [
+      ['Types of CSS?', 'Inline (style attribute), internal (<style> in head), external (separate .css file — best practice).'],
+    ]},
+  ],
+  sql: [
+    { match: /SELECT/i, concept: 'SELECT', qs: [
+      ['What does SELECT do?', 'Retrieves data from tables. WHERE filters rows, ORDER BY sorts, GROUP BY groups.'],
+    ]},
+    { match: /JOIN/i, concept: 'JOINs', qs: [
+      ['Types of JOIN?', 'INNER (matching rows), LEFT (all left + matching), RIGHT, FULL OUTER.'],
+    ]},
+    { match: /PRIMARY KEY/i, concept: 'Primary Key', qs: [
+      ['What is a primary key?', 'Uniquely identifies each row; cannot be NULL or duplicate.'],
+      ['Primary vs foreign key?', 'Foreign key references primary key of another table, linking tables.'],
+    ]},
+    { match: /CREATE TABLE/i, concept: 'DDL', qs: [
+      ['DDL vs DML?', 'DDL defines structure (CREATE, ALTER, DROP); DML manipulates data (INSERT, UPDATE, DELETE).'],
+    ]},
+    { match: /WHERE/i, concept: 'WHERE clause', qs: [
+      ['WHERE vs HAVING?', 'WHERE filters rows before grouping; HAVING filters groups after GROUP BY.'],
+    ]},
+  ],
+};
+
+function generateViva(language, code) {
+  const entries = BANK[language] || [];
+  const found = [];
+  for (const e of entries) {
+    if (e.match.test(code || '')) {
+      for (const [q, a] of e.qs) found.push({ concept: e.concept, q, a });
+    }
+  }
+  return found;
+}
+
+/* ===== THE TOOL ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let profile={name:'',roll:'',cls:'',subject:'',college:''};
+let practicals=[];let editingId=null;
+try{const saved=JSON.parse(localStorage.getItem('vivaready-interactive')||'null');
+if(saved){profile=saved.profile||profile;practicals=saved.practicals||[];}}catch(e){}
+const persist=()=>localStorage.setItem('vivaready-interactive',JSON.stringify({profile,practicals}));
+['name','roll','cls','subject','college'].forEach(k=>{
+const el=$('p-'+k);el.value=profile[k]||'';
+el.addEventListener('input',()=>{profile[k]=el.value;persist();renderJournal();});});
+const FIELDS=['no','title','aim','theory','language','code','output','conclusion'];
+const readForm=()=>Object.fromEntries(FIELDS.map(k=>[k,$('f-'+k).value]));
+const fillForm=p=>FIELDS.forEach(k=>$('f-'+k).value=p[k]||(k==='language'?'java':''));
+const clearForm=()=>{fillForm({});editingId=null;$('saveBtn').textContent='➕ Save practical';};
+$('saveBtn').addEventListener('click',()=>{
+const p=readForm();
+if(!p.title.trim()&&!p.code.trim()){toast('Add a title or code first ✍️');return;}
+if(editingId){practicals=practicals.map(x=>x.id===editingId?{...p,id:editingId}:x);toast('Practical updated ✅');}
+else{practicals.push({...p,id:Math.random().toString(36).slice(2)});toast('Practical saved ✅');}
+practicals.sort((a,b)=>(parseInt(a.no)||99)-(parseInt(b.no)||99));
+persist();clearForm();renderAll();});
+function renderList(){
+$('count').textContent=practicals.length;
+$('plist').innerHTML=practicals.length?practicals.map(p=>
+`<div class="plist"><div><b>#${esc(p.no||'?')}</b> ${esc(p.title||'(untitled)')} <span class="tag">${esc(p.language)}</span></div>
+<div><button data-edit="${p.id}" aria-label="Edit">✏️</button><button data-del="${p.id}" aria-label="Delete">🗑️</button></div></div>`).join('')
+:'<p class="muted">No practicals yet. Add one, or tap “Try with example”.</p>';
+$('plist').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{
+const p=practicals.find(x=>x.id===b.dataset.edit);if(!p)return;
+editingId=p.id;fillForm(p);$('saveBtn').textContent='💾 Update practical';goto('#tool');}));
+$('plist').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
+practicals=practicals.filter(x=>x.id!==b.dataset.del);persist();renderAll();toast('Deleted 🗑️');}));}
+function renderJournal(){
+$('journalSheet').innerHTML=`
+<div class="cover"><h2>${esc(profile.college||'Your College')}</h2><h1>Practical Journal</h1>
+<h3>${esc(profile.subject||'Subject')}</h3>
+<table><tr><td>Name</td><td>${esc(profile.name||'—')}</td></tr>
+<tr><td>Roll No.</td><td>${esc(profile.roll||'—')}</td></tr>
+<tr><td>Class</td><td>${esc(profile.cls||'—')}</td></tr></table></div>
+<h2 class="index-title">Index</h2>
+<table class="index-table"><thead><tr><th>Sr. No.</th><th>Title of Practical</th><th>Date</th><th>Signature</th></tr></thead>
+<tbody>${practicals.length?practicals.map((p,i)=>`<tr><td>${esc(p.no||i+1)}</td><td>${esc(p.title)}</td><td></td><td></td></tr>`).join('')
+:'<tr><td colspan="4">Add practicals to build your index…</td></tr>'}</tbody></table>
+${practicals.map(p=>`<article class="practical"><h2>Practical No. ${esc(p.no||'?')}</h2><h3>${esc(p.title)}</h3>
+${p.aim?`<h4>Aim</h4><p>${esc(p.aim)}</p>`:''}
+${p.theory?`<h4>Theory</h4><p>${esc(p.theory)}</p>`:''}
+${p.code?`<h4>Program</h4><pre class="code">${esc(p.code)}</pre>`:''}
+${p.output?`<h4>Output</h4><pre class="output">${esc(p.output)}</pre>`:''}
+${p.conclusion?`<h4>Conclusion</h4><p>${esc(p.conclusion)}</p>`:''}</article>`).join('')}`;}
+function allViva(){return practicals.flatMap(p=>
+generateViva(p.language,p.code).map(v=>({...v,practical:p.no||'?'})));}
+function renderViva(){
+const viva=allViva();$('vivaCount').textContent=viva.length;
+$('vivaSheet').innerHTML=`<h2 style="font-family:Onest,system-ui,sans-serif">🎤 Viva Questions — from your own code</h2>
+<p class="muted no-print" style="margin:.6rem 0 1.2rem">Tap a question to reveal the answer. Practice out loud!</p>
+${viva.length?viva.map((v,i)=>`<div class="viva-card"><span class="tag">Practical ${esc(v.practical)} · ${esc(v.concept)}</span>
+<div class="viva-q">Q${i+1}. ${esc(v.q)}</div><div class="viva-a">${esc(v.a)}</div></div>`).join('')
+:'<p class="muted">Add a practical with code and viva questions will appear here automatically.</p>'}`;
+$('vivaSheet').querySelectorAll('.viva-card').forEach(c=>
+c.addEventListener('click',()=>c.classList.toggle('open')));}
+function renderAll(){renderList();renderJournal();renderViva();}
+let tab='journal';
+const setTab=t=>{tab=t;
+$('tabJournal').classList.toggle('on',t==='journal');
+$('tabViva').classList.toggle('on',t==='viva');
+$('journalSheet').hidden=t!=='journal';$('vivaSheet').hidden=t!=='viva';};
+$('tabJournal').addEventListener('click',()=>setTab('journal'));
+$('tabViva').addEventListener('click',()=>setTab('viva'));
+const printMode=mode=>{setTab(mode);document.body.dataset.print=mode;
+setTimeout(()=>window.print(),80);};
+$('printJournal').addEventListener('click',()=>printMode('journal'));
+$('printViva').addEventListener('click',()=>printMode('viva'));
+$('sampleBtn').addEventListener('click',()=>{
+profile={name:'Durvesh Gurav',roll:'42',cls:'SY Diploma — AIML',subject:'Java Programming',college:'Father Agnel Polytechnic, Vashi'};
+practicals=[{id:'sample1',no:'1',title:'Write a Java program to check whether a number is prime',
+aim:'To write a Java program using loops and conditionals to check if a given number is prime.',
+theory:'A prime number is divisible only by 1 and itself. We test divisibility from 2 to n/2; if any divisor is found, the number is not prime.',
+language:'java',
+code:'import java.util.Scanner;\n\npublic class PrimeCheck {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print("Enter a number: ");\n        int n = sc.nextInt();\n        boolean isPrime = true;\n        for (int i = 2; i <= n / 2; i++) {\n            if (n % i == 0) { isPrime = false; break; }\n        }\n        System.out.println(n + (isPrime ? " is prime" : " is not prime"));\n    }\n}',
+output:'Enter a number: 17\n17 is prime',
+conclusion:'Thus, we successfully wrote a Java program to check whether a number is prime using a for loop and conditional statements.'}];
+['name','roll','cls','subject','college'].forEach(k=>$('p-'+k).value=profile[k]);
+persist();renderAll();toast('Example loaded — check Journal & Viva tabs 🎓');});
+renderAll();
+</script>
+</body>
+</html>
