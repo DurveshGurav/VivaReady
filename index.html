@@ -6,13 +6,13 @@
 <title>VivaReady — Practical Journal + Viva Generator</title>
 <meta name="description" content="Free open-source tool for Indian polytechnic & engineering students: paste code, get a formatted practical journal PDF and viva questions from your own code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm" } }</script>
 <style>
 :root{
---background:#ffffff;--foreground:#0a0a0a;--brand:#2563c9;--brand-deep:#0f2f63;--brand-light:#5790e6;
---accent-teal:#0b6e97;--surface:#f4f4f4;--surface-card:#fff;--ink:#0a0a0a;--ink-soft:#717784;
---ghost:#d7dae1;--hairline:#e6e8ec;--on-brand:#fff;--radius-card:1.5rem;--radius-card-lg:2rem;--radius-pill:62.5rem;
+--background:#F8FAFC;--foreground:#0F172A;--brand:#2563EB;--brand-deep:#1E3A5F;--brand-light:#93C5FD;--primary:#1E3A5F;--secondary:#2563EB;--cta:#059669;--cta-dark:#047857;--card:#FFFFFF;--muted:#F1F3F5;--ring:#1E3A5F;
+--accent-teal:#0E7490;--surface:#F1F3F5;--surface-card:#FFFFFF;--ink:#0F172A;--ink-soft:#475569;
+--ghost:#CBD5E1;--hairline:#E4E7EB;--on-brand:#fff;--radius-card:1.5rem;--radius-card-lg:2rem;--radius-pill:62.5rem;
 --ease-expo:cubic-bezier(.16,1,.3,1);--ease-quart:cubic-bezier(.25,1,.5,1);--ease-cubic:cubic-bezier(.65,0,.35,1);
 }
 html{font-size:16px}
@@ -21,7 +21,7 @@ html{font-size:16px}
 @media(max-width:1024px){html{font-size:1.5625vw}}
 @media(max-width:640px){html{font-size:4.444444vw}}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;background:var(--background);color:var(--foreground);font-family:"Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:var(--background);color:var(--foreground);font-family:"Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 button{cursor:pointer;font-family:inherit}
 a{color:inherit;text-decoration:none}
@@ -62,12 +62,12 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-card-lg);background:var(--brand-deep);color:#fff;height:calc(100svh - 1rem);min-height:36rem;display:flex;flex-direction:column}
 @media(min-width:640px){.hero{height:calc(100svh - 1.5rem)}}
 .hero-bg{position:absolute;left:0;right:0;top:-16%;height:132%;z-index:-1;background:
-radial-gradient(60rem 34rem at 85% 8%,rgba(87,144,230,.55),transparent 60%),
-radial-gradient(44rem 30rem at 8% 92%,rgba(11,110,151,.6),transparent 60%),
-radial-gradient(26rem 18rem at 62% 78%,rgba(194,224,41,.16),transparent 60%),
-linear-gradient(160deg,#123a6d,#0f2f63 55%,#0a2149)}
+radial-gradient(60rem 34rem at 85% 8%,rgba(37,99,235,.50),transparent 60%),
+radial-gradient(44rem 30rem at 8% 92%,rgba(5,150,105,.45),transparent 60%),
+radial-gradient(26rem 18rem at 62% 78%,rgba(5,150,105,.18),transparent 60%),
+linear-gradient(160deg,#1E3A5F,#0f2f63 55%,#12263F)}
 .hero-bg::after{content:"{ ; }  </>  ( )  [ ]  #  λ  π  ∑";position:absolute;right:2rem;top:22%;font-size:2rem;letter-spacing:.6em;color:rgba(255,255,255,.14);font-weight:500;white-space:nowrap}
-.hero-grad{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(15,47,99,.55),rgba(15,47,99,.15),rgba(15,47,99,.72))}
+.hero-grad{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(30,58,95,.55),rgba(30,58,95,.15),rgba(30,58,95,.72))}
 header{display:flex;align-items:center;padding:1.5rem 1.5rem 0;font-size:.75rem}
 @media(min-width:640px){header{padding:2rem 2.5rem 0}}
 .nav-left{flex:1;display:none;gap:2rem}
@@ -91,7 +91,7 @@ header{display:flex;align-items:center;padding:1.5rem 1.5rem 0;font-size:.75rem}
 .tagline{font-size:2.4rem;line-height:.95;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .tagline small{display:block;font-size:.95rem;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.7);margin-top:1rem;max-width:24rem;line-height:1.5}
 .hero-cards{display:flex;align-items:flex-end;gap:1rem}
-.glass{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:var(--radius-card);padding:.75rem;box-shadow:0 1.5rem 3rem rgba(15,47,99,.35)}
+.glass{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:var(--radius-card);padding:.75rem;box-shadow:0 1.5rem 3rem rgba(30,58,95,.35)}
 .slider{display:none;width:16rem;flex-direction:column;gap:.75rem}
 @media(min-width:768px){.slider{display:flex}}
 .slide-card{display:flex;gap:.75rem;align-items:center;transition:opacity .45s var(--ease-expo),transform .45s var(--ease-expo)}
@@ -109,10 +109,10 @@ header{display:flex;align-items:center;padding:1.5rem 1.5rem 0;font-size:.75rem}
 @media(min-width:640px){.member{width:15rem}}
 .member .big{font-size:1.875rem;line-height:1}
 .avatars{display:flex;margin:.6rem 0}
-.avatars i{width:1.25rem;height:1.25rem;border-radius:var(--radius-pill);border:1px solid rgba(15,47,99,.4);margin-left:-.5rem}
+.avatars i{width:1.25rem;height:1.25rem;border-radius:var(--radius-pill);border:1px solid rgba(30,58,95,.4);margin-left:-.5rem}
 .avatars i:first-child{margin-left:0}
 .member small{font-size:.65rem;opacity:.8}
-.member .thumb{margin-left:auto;width:4rem;aspect-ratio:3/4;border-radius:.75rem;display:grid;place-content:center;font-size:1.9rem;background:linear-gradient(160deg,#c2e029,#0b6e97)}
+.member .thumb{margin-left:auto;width:4rem;aspect-ratio:3/4;border-radius:.75rem;display:grid;place-content:center;font-size:1.9rem;background:linear-gradient(160deg,#059669,#2563EB)}
 /* sections */
 section{position:relative}
 .trust{background:var(--background);overflow:hidden;padding:4rem 1.5rem}
@@ -136,9 +136,9 @@ section{position:relative}
 .ghost.play .clip>span{animation:rise .7s var(--ease-expo) forwards;animation-delay:calc(var(--i)*90ms)}
 .coach{width:13rem;margin:2rem auto 0;position:relative;z-index:2}
 @media(min-width:640px){.coach{width:16rem;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);margin:0}}
-.coach figure{transform:rotate(6deg);aspect-ratio:3/4;border-radius:var(--radius-card);overflow:hidden;background:linear-gradient(160deg,var(--brand),var(--accent-teal));display:grid;place-content:center;position:relative;box-shadow:0 2rem 4rem rgba(15,47,99,.25)}
+.coach figure{transform:rotate(6deg);aspect-ratio:3/4;border-radius:var(--radius-card);overflow:hidden;background:linear-gradient(160deg,var(--brand),var(--accent-teal));display:grid;place-content:center;position:relative;box-shadow:0 2rem 4rem rgba(30,58,95,.25)}
 .coach .face{font-size:6rem;transition:opacity .45s}
-.coach figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;background:rgba(15,47,99,.45);backdrop-filter:blur(8px);color:#fff;padding:.5rem .75rem}
+.coach figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;background:rgba(30,58,95,.45);backdrop-filter:blur(8px);color:#fff;padding:.5rem .75rem}
 .coach figcaption b{font-size:.875rem;font-weight:500;display:block}
 .coach figcaption span{font-size:.65rem;opacity:.85}
 .controls{margin-top:3rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
@@ -178,11 +178,11 @@ section{position:relative}
 .tool-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
 .tiles{display:flex;align-items:flex-end;gap:1.25rem}
 .tile{flex:1;aspect-ratio:3/4;border-radius:var(--radius-card);overflow:hidden;position:relative;display:grid;place-content:center;font-size:4.5rem;transition:transform .45s var(--ease-expo)}
-.tile.clay{background:linear-gradient(160deg,#f59e0b,#b45309)}
+.tile.clay{background:linear-gradient(160deg,#2563EB,#1E3A5F)}
 .tile.blue{background:linear-gradient(160deg,var(--accent-teal),var(--brand-deep));margin-bottom:2rem}
 @media(min-width:769px){.tile:hover{transform:scale(1.03)}}
 .tile figcaption{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;backdrop-filter:blur(8px);color:#fff;padding:.75rem 1rem;font-size:.65rem;line-height:1.45}
-.tile.clay figcaption{background:rgba(15,47,99,.45)}
+.tile.clay figcaption{background:rgba(30,58,95,.45)}
 .tile.blue figcaption{background:rgba(11,110,151,.55)}
 .tile figcaption b{display:block;font-size:.875rem;font-weight:500}
 .grid{display:grid;gap:1rem;margin-top:3.5rem}
@@ -204,7 +204,7 @@ section{position:relative}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .muted{color:var(--ink-soft);font-size:.875rem;line-height:1.6}
 /* journal sheet */
-.sheet{background:#fff;color:#111;border:1px solid var(--hairline);border-radius:var(--radius-card);padding:2.5rem 2rem;margin-top:1.5rem;box-shadow:0 1.5rem 3.5rem rgba(15,47,99,.12);font-family:Georgia,'Times New Roman',serif}
+.sheet{background:#fff;color:#111;border:1px solid var(--hairline);border-radius:var(--radius-card);padding:2.5rem 2rem;margin-top:1.5rem;box-shadow:0 1.5rem 3.5rem rgba(30,58,95,.12);font-family:Georgia,'Times New Roman',serif}
 .cover{text-align:center;padding:2.5rem 0 2rem;border-bottom:3px double #111;margin-bottom:2rem}
 .cover h1{font-size:2.2rem;text-transform:uppercase;letter-spacing:.08em;margin:.8rem 0 .3rem}
 .cover h2{font-size:1.2rem}.cover h3{color:#444;font-size:1.05rem}
@@ -222,7 +222,7 @@ section{position:relative}
 .practical p{line-height:1.65;text-align:justify}
 pre.code,pre.output{background:#f8fafc;border:1px solid #cbd5e1;border-radius:.5rem;padding:1rem;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.55;overflow-x:auto;white-space:pre-wrap}
 pre.output{background:#111827;color:#a7f3d0;border-color:#111827}
-.viva-card{border:1px solid var(--hairline);border-radius:1rem;padding:1rem 1.15rem;margin-bottom:.75rem;cursor:pointer;font-family:"Onest",system-ui,sans-serif;transition:border-color .3s,transform .3s var(--ease-expo)}
+.viva-card{border:1px solid var(--hairline);border-radius:1rem;padding:1rem 1.15rem;margin-bottom:.75rem;cursor:pointer;font-family:"Work Sans",system-ui,sans-serif;transition:border-color .3s,transform .3s var(--ease-expo)}
 .viva-card:hover{border-color:var(--brand-light)}
 @media(min-width:769px){.viva-card:hover{transform:translateY(-3px)}}
 .viva-q{font-weight:500;line-height:1.5;margin-top:.4rem}
@@ -293,7 +293,7 @@ body[data-print="viva"] .journal-sheet{display:none}
 }
 </style>
 <div id="loader" aria-hidden="true">
-  <div class="mark"><span>🎓</span> VivaReady</div>
+  <div class="mark"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></span> VivaReady</div>
   <div class="track"><div class="fill"></div></div>
   <small>Journal · Viva · Done</small>
 </div>
@@ -302,7 +302,7 @@ body[data-print="viva"] .journal-sheet{display:none}
   <div class="backdrop" data-close-menu></div>
   <div class="panel">
     <div class="menu-top">
-      <div class="brand"><span class="ball">🎓</span> VivaReady</div>
+      <div class="brand"><span class="ball"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></span> VivaReady</div>
       <button class="close-btn" data-close-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <nav class="menu-nav">
@@ -319,16 +319,17 @@ body[data-print="viva"] .journal-sheet{display:none}
   </div>
 </div>
 
+<a class="skip" href="#tool">Skip to the tool</a>
 <main>
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div><div class="hero-grad"></div>
   <header>
     <nav class="nav-left"><a href="#how">How it works</a><a href="#subjects">Subjects</a></nav>
-    <div class="brand"><span class="ball">🎓</span> VivaReady</div>
+    <div class="brand"><span class="ball"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></span> VivaReady</div>
     <div class="head-right">
       <button class="book-btn" data-goto="#tool">Open the tool</button>
-      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     </div>
   </header>
   <h1 class="hero-title" id="heroTitle">Journal Done. Viva Ready.</h1>
@@ -346,10 +347,10 @@ body[data-print="viva"] .journal-sheet{display:none}
       <article class="glass member reveal" style="--d:780ms">
         <div>
           <div class="big">6</div>
-          <div class="avatars"><i style="background:#5790e6"></i><i style="background:#c2e029"></i><i style="background:#0b6e97"></i><i style="background:#fff"></i></div>
+          <div class="avatars"><i style="background:#2563EB"></i><i style="background:#059669"></i><i style="background:#0E7490"></i><i style="background:#fff"></i></div>
           <small>Languages supported<br>Java · C · C++ · Python · HTML · SQL</small>
         </div>
-        <div class="thumb">📓</div>
+        <div class="thumb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
       </article>
     </div>
   </div>
@@ -366,10 +367,10 @@ body[data-print="viva"] .journal-sheet{display:none}
     </article>
   </div>
   <div class="ghost-wrap">
-    <h2 class="ghost" id="ghost"></h2>
+    <h2 class="ghost" id="ghost" aria-hidden="true"></h2>
     <div class="coach reveal" style="--d:100ms">
       <figure>
-        <div class="face" id="coachFace">☕</div>
+        <div class="face" id="coachFace"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M7 3v2M11 3v2"/></svg></div>
         <figcaption><b id="coachName">Java Programming</b><span id="coachRole">OOP · Swing · Collections</span></figcaption>
       </figure>
     </div>
@@ -401,21 +402,21 @@ body[data-print="viva"] .journal-sheet{display:none}
       <h2 class="sec-title stacked" data-stacked="Your journal,|ready tonight"></h2>
       <p class="lead">Everything runs in your browser. No account, no upload, no cost — your code never leaves your phone or PC.</p>
       <div class="tool-actions">
-        <button class="pill solid" id="sampleBtn">▶ Try with example</button>
-        <button class="pill brand" id="printJournal">🖨️ Journal PDF</button>
-        <button class="pill" id="printViva" style="background:var(--surface)">🎤 Viva sheet</button>
+        <button class="pill solid" id="sampleBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg> Try with example</button>
+        <button class="pill brand" id="printJournal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg> Journal PDF</button>
+        <button class="pill" id="printViva" style="background:var(--surface)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Viva sheet</button>
       </div>
     </div>
     <div class="tiles">
-      <figure class="tile clay reveal"><span>📓</span><figcaption><b>Journal PDF</b>Cover, index &amp; formatted practicals, print-ready A4.</figcaption></figure>
-      <figure class="tile blue reveal" style="--d:140ms"><span>🎤</span><figcaption><b>Viva Cards</b>Questions from your own code, answers one tap away.</figcaption></figure>
+      <figure class="tile clay reveal"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><figcaption><b>Journal PDF</b>Cover, index &amp; formatted practicals, print-ready A4.</figcaption></figure>
+      <figure class="tile blue reveal" style="--d:140ms"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><figcaption><b>Viva Cards</b>Questions from your own code, answers one tap away.</figcaption></figure>
     </div>
   </div>
 
   <div class="grid no-print">
     <div class="card">
-      <h3>1️⃣ Your details</h3>
-      <label class="field"><span>Name</span><input id="p-name" placeholder="Your full name"></label>
+      <h3><span class="step-num" aria-hidden="true">1</span> Your details</h3>
+      <label class="field"><span>Name</span><input id="p-name" autocomplete="name" placeholder="Your full name"></label>
       <div class="row2">
         <label class="field"><span>Roll No.</span><input id="p-roll" placeholder="42"></label>
         <label class="field"><span>Class / Div</span><input id="p-cls" placeholder="SY Diploma — AIML"></label>
@@ -424,7 +425,7 @@ body[data-print="viva"] .journal-sheet{display:none}
       <label class="field"><span>College</span><input id="p-college" placeholder="Your college name"></label>
     </div>
     <div class="card">
-      <h3>2️⃣ Add a practical</h3>
+      <h3><span class="step-num" aria-hidden="true">2</span> Add a practical</h3>
       <div class="row2">
         <label class="field"><span>Practical No.</span><input id="f-no" placeholder="1"></label>
         <label class="field"><span>Language</span>
@@ -439,16 +440,16 @@ body[data-print="viva"] .journal-sheet{display:none}
       <label class="field"><span>Code</span><textarea id="f-code" rows="8" placeholder="Paste your code here"></textarea></label>
       <label class="field"><span>Output</span><textarea id="f-output" rows="3" placeholder="Paste program output"></textarea></label>
       <label class="field"><span>Conclusion</span><textarea id="f-conclusion" rows="2" placeholder="Thus, we successfully..."></textarea></label>
-      <button class="pill brand full" id="saveBtn">➕ Save practical</button>
+      <button class="pill brand full" id="saveBtn">Save practical</button>
     </div>
     <div class="card">
-      <h3>3️⃣ Your practicals (<span id="count">0</span>)</h3>
+      <h3><span class="step-num" aria-hidden="true">3</span> Your practicals (<span id="count">0</span>)</h3>
       <div id="plist"></div>
       <div class="tabs">
-        <button id="tabJournal" class="on">📓 Journal preview</button>
-        <button id="tabViva">🎤 Viva (<span id="vivaCount">0</span>)</button>
+        <button id="tabJournal" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Journal preview</button>
+        <button id="tabViva"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Viva (<span id="vivaCount">0</span>)</button>
       </div>
-      <p class="muted" style="margin-top:1rem">Tip: one practical at a time, exactly like your journal. Edit with ✏️, delete with 🗑️. Everything auto-saves in this browser.</p>
+      <p class="muted" style="margin-top:1rem">Tip: one practical at a time, exactly like your journal. Use the pencil to edit and the trash icon to delete. Everything auto-saves in this browser.</p>
     </div>
   </div>
 
@@ -491,9 +492,9 @@ body[data-print="viva"] .journal-sheet{display:none}
   </div>
   <div class="foot-grid">
     <div>
-      <div class="brand" style="justify-content:flex-start"><span class="ball">🎓</span> VivaReady</div>
+      <div class="brand" style="justify-content:flex-start"><span class="ball"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></span> VivaReady</div>
       <p>A free, open-source practical journal + viva generator for polytechnic &amp; engineering students in India.</p>
-      <address>Made by students, for students 🇮🇳<br>MIT License — use it, fork it, improve it.</address>
+      <address>Made by students, for students <br>MIT License — use it, fork it, improve it.</address>
     </div>
     <nav><h4>Tool</h4><ul><li><a href="#tool">Journal generator</a></li><li><a href="#tool">Viva cards</a></li><li><a href="#how">How it works</a></li></ul></nav>
     <nav><h4>Subjects</h4><ul><li><a href="#subjects">Java</a></li><li><a href="#subjects">C / C++</a></li><li><a href="#subjects">Python</a></li><li><a href="#subjects">HTML &amp; SQL</a></li></ul></nav>
@@ -505,7 +506,7 @@ body[data-print="viva"] .journal-sheet{display:none}
   </div>
 </footer>
 </main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 import Lenis from 'lenis';
 window.scrollTo(0,0);
@@ -561,22 +562,22 @@ else{addEventListener('load',()=>setTimeout(finishLoader,MIN));
 setTimeout(finishLoader,reduced?400:2600);}
 /* menu */
 const menu=document.getElementById('menu');
-function openMenu(){menu.classList.add('open');menu.setAttribute('aria-hidden','false');lock(true);}
+function openMenu(){menu.classList.add('open');menu.setAttribute('aria-hidden','false');document.getElementById('burger').setAttribute('aria-expanded','true');lock(true);menu.querySelector('.close-btn').focus();}
 function closeMenu(){if(!menu.classList.contains('open'))return;
-menu.classList.remove('open');menu.setAttribute('aria-hidden','true');lock(false);}
+menu.classList.remove('open');menu.setAttribute('aria-hidden','true');document.getElementById('burger').setAttribute('aria-expanded','false');lock(false);document.getElementById('burger').focus();}
 document.getElementById('burger').addEventListener('click',openMenu);
 menu.querySelectorAll('[data-close-menu]').forEach(el=>el.addEventListener('click',closeMenu));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 /* hero feature slider */
 const SLIDES=[
-{ico:'📓',brand:'Journal Generator',title:'Cover · Index · Practicals',cta:'Make my journal'},
-{ico:'🎤',brand:'Viva Cards',title:'Questions from your code',cta:'Practice viva'},
-{ico:'🖨️',brand:'Print Ready',title:'A4 PDF, xerox-shop friendly',cta:'Print / Save PDF'}];
+{ico:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',brand:'Journal Generator',title:'Cover · Index · Practicals',cta:'Make my journal'},
+{ico:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',brand:'Viva Cards',title:'Questions from your code',cta:'Practice viva'},
+{ico:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',brand:'Print Ready',title:'A4 PDF, xerox-shop friendly',cta:'Print / Save PDF'}];
 let slideI=0,slideTimer=null;
 const slideCard=document.getElementById('slideCard'),slideDots=document.getElementById('slideDots');
 function renderSlide(){const s=SLIDES[slideI];
 slideCard.innerHTML=`<div class="slide-ico">${s.ico}</div><div><b>${s.brand}</b><span>${s.title}</span><a href="#tool">${s.cta} →</a></div>`;
-slideDots.innerHTML=SLIDES.map((_,i)=>`<button class="${i===slideI?'on':''}" aria-label="Slide ${i+1}"><i></i></button>`).join('');
+slideDots.innerHTML=SLIDES.map((_,i)=>`<button class="${i===slideI?'on':''}" aria-label="Slide ${i+1}" ${i===slideI?'aria-current="true"':''}><i></i></button>`).join('');
 slideDots.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{slideI=i;renderSlide();restartSlider();}));}
 function nextSlide(){slideCard.classList.add('out');
 setTimeout(()=>{slideI=(slideI+1)%SLIDES.length;renderSlide();slideCard.classList.remove('out');},380);}
@@ -585,9 +586,9 @@ function startSlider(){renderSlide();restartSlider();}
 renderSlide();
 /* ghost carousel */
 const GHOST=[
-{words:['Expert','Result-','Driven','Coaching'],face:'☕',name:'Java Programming',role:'OOP · Swing · Collections'},
-{words:['Sharper','Faster','Stronger','Code'],face:'🐍',name:'Python & C',role:'Loops · Pointers · Functions'},
-{words:['Future','Toppers','Start','Here'],face:'🌐',name:'HTML & SQL',role:'Forms · Tables · Joins'}];
+{words:['Expert','Result-','Driven','Coaching'],face:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M7 3v2M11 3v2"/></svg>',name:'Java Programming',role:'OOP · Swing · Collections'},
+{words:['Sharper','Faster','Stronger','Code'],face:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>',name:'Python & C',role:'Loops · Pointers · Functions'},
+{words:['Future','Toppers','Start','Here'],face:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',name:'HTML & SQL',role:'Forms · Tables · Joins'}];
 let ghostI=0;
 const ghostEl=document.getElementById('ghost'),ghostDots=document.getElementById('ghostDots');
 function renderGhost(){const g=GHOST[ghostI];
@@ -595,10 +596,10 @@ const w=(word,i)=>`<span class="w ${i===2?'ink':''}"><span class="clip" style="-
 ghostEl.innerHTML=`<div class="row">${w(g.words[0],0)}${w(g.words[1],1)}</div><div class="row">${w(g.words[2],2)}${w(g.words[3],3)}</div>`;
 ghostEl.classList.remove('play');void ghostEl.offsetWidth;ghostEl.classList.add('play');
 const face=document.getElementById('coachFace');face.style.opacity=0;
-setTimeout(()=>{face.textContent=g.face;face.style.opacity=1;
+setTimeout(()=>{face.innerHTML=g.face;face.style.opacity=1;
 document.getElementById('coachName').textContent=g.name;
 document.getElementById('coachRole').textContent=g.role;},220);
-ghostDots.innerHTML=GHOST.map((_,i)=>`<button class="${i===ghostI?'on':''}" aria-label="Subject ${i+1}"><i></i></button>`).join('');
+ghostDots.innerHTML=GHOST.map((_,i)=>`<button class="${i===ghostI?'on':''}" aria-label="Subject ${i+1}" ${i===ghostI?'aria-current="true"':''}><i></i></button>`).join('');
 ghostDots.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{ghostI=i;renderGhost();}));}
 document.getElementById('ghostPrev').addEventListener('click',()=>{ghostI=(ghostI+GHOST.length-1)%GHOST.length;renderGhost();});
 document.getElementById('ghostNext').addEventListener('click',()=>{ghostI=(ghostI+1)%GHOST.length;renderGhost();});
@@ -786,25 +787,25 @@ el.addEventListener('input',()=>{profile[k]=el.value;persist();renderJournal();}
 const FIELDS=['no','title','aim','theory','language','code','output','conclusion'];
 const readForm=()=>Object.fromEntries(FIELDS.map(k=>[k,$('f-'+k).value]));
 const fillForm=p=>FIELDS.forEach(k=>$('f-'+k).value=p[k]||(k==='language'?'java':''));
-const clearForm=()=>{fillForm({});editingId=null;$('saveBtn').textContent='➕ Save practical';};
-$('saveBtn').addEventListener('click',()=>{
+const clearForm=()=>{fillForm({});editingId=null;$('saveBtn').textContent='Save practical';};
+$('saveBtn').addEventListener('click',()=>{const btn=$('saveBtn');btn.disabled=true;btn.setAttribute('aria-busy','true');setTimeout(()=>{btn.disabled=false;btn.removeAttribute('aria-busy');},350);
 const p=readForm();
-if(!p.title.trim()&&!p.code.trim()){toast('Add a title or code first ✍️');return;}
-if(editingId){practicals=practicals.map(x=>x.id===editingId?{...p,id:editingId}:x);toast('Practical updated ✅');}
-else{practicals.push({...p,id:Math.random().toString(36).slice(2)});toast('Practical saved ✅');}
+if(!p.title.trim()&&!p.code.trim()){toast('Add a title or code first');const f=$('f-title');f.setAttribute('aria-invalid','true');f.focus();return;}$('f-title').removeAttribute('aria-invalid');
+if(editingId){practicals=practicals.map(x=>x.id===editingId?{...p,id:editingId}:x);toast('Practical updated');}
+else{practicals.push({...p,id:Math.random().toString(36).slice(2)});toast('Practical saved');}
 practicals.sort((a,b)=>(parseInt(a.no)||99)-(parseInt(b.no)||99));
 persist();clearForm();renderAll();});
 function renderList(){
 $('count').textContent=practicals.length;
 $('plist').innerHTML=practicals.length?practicals.map(p=>
 `<div class="plist"><div><b>#${esc(p.no||'?')}</b> ${esc(p.title||'(untitled)')} <span class="tag">${esc(p.language)}</span></div>
-<div><button data-edit="${p.id}" aria-label="Edit">✏️</button><button data-del="${p.id}" aria-label="Delete">🗑️</button></div></div>`).join('')
+<div><button data-edit="${p.id}" aria-label="Edit practical"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5L17 3Z"/></svg></button><button data-del="${p.id}" aria-label="Delete practical"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button></div></div>`).join('')
 :'<p class="muted">No practicals yet. Add one, or tap “Try with example”.</p>';
 $('plist').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{
 const p=practicals.find(x=>x.id===b.dataset.edit);if(!p)return;
-editingId=p.id;fillForm(p);$('saveBtn').textContent='💾 Update practical';goto('#tool');}));
+editingId=p.id;fillForm(p);$('saveBtn').textContent='Update practical';goto('#tool');}));
 $('plist').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{
-practicals=practicals.filter(x=>x.id!==b.dataset.del);persist();renderAll();toast('Deleted 🗑️');}));}
+practicals=practicals.filter(x=>x.id!==b.dataset.del);persist();renderAll();toast('Deleted');}));}
 function renderJournal(){
 $('journalSheet').innerHTML=`
 <div class="cover"><h2>${esc(profile.college||'Your College')}</h2><h1>Practical Journal</h1>
@@ -826,13 +827,13 @@ function allViva(){return practicals.flatMap(p=>
 generateViva(p.language,p.code).map(v=>({...v,practical:p.no||'?'})));}
 function renderViva(){
 const viva=allViva();$('vivaCount').textContent=viva.length;
-$('vivaSheet').innerHTML=`<h2 style="font-family:Onest,system-ui,sans-serif">🎤 Viva Questions — from your own code</h2>
+$('vivaSheet').innerHTML=`<h2 style="font-family:Outfit,system-ui,sans-serif"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Viva Questions — from your own code</h2>
 <p class="muted no-print" style="margin:.6rem 0 1.2rem">Tap a question to reveal the answer. Practice out loud!</p>
-${viva.length?viva.map((v,i)=>`<div class="viva-card"><span class="tag">Practical ${esc(v.practical)} · ${esc(v.concept)}</span>
+${viva.length?viva.map((v,i)=>`<div class="viva-card" role="button" tabindex="0" aria-expanded="false" aria-label="Reveal answer"><span class="tag">Practical ${esc(v.practical)} · ${esc(v.concept)}</span>
 <div class="viva-q">Q${i+1}. ${esc(v.q)}</div><div class="viva-a">${esc(v.a)}</div></div>`).join('')
 :'<p class="muted">Add a practical with code and viva questions will appear here automatically.</p>'}`;
-$('vivaSheet').querySelectorAll('.viva-card').forEach(c=>
-c.addEventListener('click',()=>c.classList.toggle('open')));}
+$('vivaSheet').querySelectorAll('.viva-card').forEach(c=>{
+const toggle=()=>{c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))};c.addEventListener('click',toggle);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});});}
 function renderAll(){renderList();renderJournal();renderViva();}
 let tab='journal';
 const setTab=t=>{tab=t;
@@ -855,8 +856,83 @@ code:'import java.util.Scanner;\n\npublic class PrimeCheck {\n    public static 
 output:'Enter a number: 17\n17 is prime',
 conclusion:'Thus, we successfully wrote a Java program to check whether a number is prime using a for loop and conditional statements.'}];
 ['name','roll','cls','subject','college'].forEach(k=>$('p-'+k).value=profile[k]);
-persist();renderAll();toast('Example loaded — check Journal & Viva tabs 🎓');});
+persist();renderAll();toast('Example loaded — check Journal & Viva tabs');});
 renderAll();
 </script>
+
+<style id="v2-design-system">
+/* UI/UX Pro Max: Minimalism & Swiss, education palette, Outfit/Work Sans */
+body{background:var(--background);color:var(--foreground);font-size:16px;line-height:1.5}
+h1,h2,h3,.brand,.sec-title,.hero-title,.tagline,.stat b,.cta .big,.menu-nav a{font-family:"Outfit",system-ui,sans-serif}
+h1,h2,h3{font-weight:600}
+.skip{position:absolute;left:-999px;top:0;background:var(--primary);color:#fff;padding:.75rem 1rem;z-index:300;border-radius:0 0 .75rem 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.ico{width:1.25rem;height:1.25rem;flex:none;vertical-align:-.25em}
+.brand .ball .ico,.brand .ico{width:1.5rem;height:1.5rem}
+#loader{background:var(--primary)}
+#loader .mark .ico{width:2rem;height:2rem}
+.hero{background:var(--primary)}
+.hero-bg{background:radial-gradient(60rem 34rem at 85% 8%,rgba(37,99,235,.55),transparent 60%),radial-gradient(44rem 30rem at 8% 92%,rgba(5,150,105,.40),transparent 60%),linear-gradient(160deg,#24497A,#1E3A5F 55%,#12263F)}
+.pill{min-height:44px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.pill.brand{background:var(--cta-dark);color:#fff}
+.pill.brand:hover{background:#065F46}
+.pill.solid{background:var(--primary)}
+.pill.solid:hover{background:var(--secondary)}
+.pill.light{color:var(--primary)}
+.pill.light:hover{background:var(--cta);color:#fff}
+.pill:disabled{opacity:.6;cursor:wait}
+button,a,.viva-card,.plist button{cursor:pointer}
+.burger,.close-btn{width:44px;height:44px}
+.book-btn{min-height:44px;padding:.5rem}
+.dots button{padding:.8rem .45rem;min-height:44px}
+.arrow-btn{width:3rem;height:3rem;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.arrow-btn.solid{background:var(--primary);border-color:var(--primary)}
+.arrow-btn.solid:hover{background:var(--secondary)}
+.eyebrow{color:var(--ink-soft)}
+.eyebrow i{background:var(--cta)}
+.eyebrow.light{color:rgba(255,255,255,.85)}
+.eyebrow.light i{background:#34D399}
+.trust,.testi{background:#fff}
+.programs,.card{background:var(--muted)}
+.card{background:var(--card);border:1px solid var(--hairline);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.badge-card,.pct,.testi-card{background:var(--muted)}
+.chip{color:var(--primary)}
+.ghost .w{color:var(--ghost)}
+.ghost .w.ink{color:var(--primary)}
+.coach figure{background:linear-gradient(160deg,var(--secondary),var(--primary))}
+.coach .face{color:#fff;display:grid;place-content:center}
+.coach .face .ico{width:6rem;height:6rem;stroke-width:1.2}
+.slide-ico{background:linear-gradient(140deg,var(--secondary),var(--cta));color:#fff}
+.slide-ico .ico{width:1.7rem;height:1.7rem}
+.member .thumb{color:#fff}
+.member .thumb .ico{width:2rem;height:2rem}
+.tile{color:#fff}
+.tile .ico{width:4.5rem;height:4.5rem;stroke-width:1.2}
+.tile.clay{background:linear-gradient(160deg,var(--secondary),var(--primary))}
+.tile.blue{background:linear-gradient(160deg,var(--cta),#065F46)}
+.tile.blue figcaption{background:rgba(6,95,70,.55)}
+.tool{background:#fff}
+.field span{color:var(--ink-soft);font-size:.75rem}
+.field input,.field textarea,.field select{min-height:44px;font-size:16px;border-color:var(--hairline);transition:border-color .2s ease,box-shadow .2s ease}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--secondary);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.field [aria-invalid="true"]{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.2)}
+.step-num{display:inline-grid;place-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--primary);color:#fff;font-size:.85rem;font-weight:600;vertical-align:-.45em;margin-right:.35rem}
+.plist button{min-width:44px;min-height:44px;display:inline-grid;place-content:center;color:var(--ink-soft);transition:color .2s ease}
+.plist button:hover{color:var(--primary)}
+.plist .ico{width:1.1rem;height:1.1rem}
+.tabs button{min-height:44px;transition:background .2s ease,color .2s ease}
+.tabs button.on{background:var(--primary);border-color:var(--primary)}
+.tag{background:#DBEAFE;color:#1E40AF}
+.viva-card{transition:border-color .2s ease,transform .2s ease}
+.viva-card:hover{border-color:var(--secondary)}
+.viva-a{color:#065F46;background:#ECFDF5}
+.stats,footer{background:var(--primary)}
+.testi-card .q{color:var(--cta)}
+.menu-nav a:hover{color:#93C5FD}
+.toast{background:var(--primary)}
+@media(max-width:640px){.trust,.testi,.programs,.tool,.stats,footer{padding-left:1rem;padding-right:1rem}.sheet{padding:1.5rem 1rem}.hero-title{font-size:13.5vw}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </body>
 </html>
