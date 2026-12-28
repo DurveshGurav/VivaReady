@@ -21,6 +21,21 @@
 
 Free, open-source tool for Indian polytechnic & engineering students. No login, no server, no tracking — everything runs in your browser and your data never leaves your device.
 
+<div align="center">
+
+## ⬇️ Download VivaReady
+
+[![Download v0.1.0](https://img.shields.io/badge/⬇_Download-v0.1.0-2ea44f?style=for-the-badge)](https://github.com/DurveshGurav/VivaReady/releases/tag/v0.1.0)
+
+| Platform | Get it |
+| :--- | :--- |
+| 🤖 Android | [**Download v0.1.0**](https://github.com/DurveshGurav/VivaReady/releases/tag/v0.1.0) — APK — desktop builds coming soon |
+| 📦 All versions | [GitHub Releases](https://github.com/DurveshGurav/VivaReady/releases) |
+
+</div>
+
+---
+
 ## ✨ Features
 
 ### 📓 Practical Journal Generator
